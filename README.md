@@ -1,13 +1,16 @@
 # aragames.it
 
-Sito dello studio ARA Games: HTML statico servito da GitHub Pages, senza build.
+Sito dello studio ARA Games: Jekyll costruito da GitHub Pages (nessun plugin). Anteprima offline con `preview.bat`.
 
 ```
-index.html                 home dello studio
+_config.yml, _data/, _layouts/, _includes/   Jekyll: lingue, testi, team, social, layout
+index.html                 home dello studio (solo front matter)
+about/index.html           pagina Studio: chi siamo, esperienza, team, collaboratori
 chromimic/index.html       pagina del gioco (link in bio delle pagine social)
 chromimic/privacy/         privacy policy di Chromimic
 assets/                    CSS, icona, screenshot
 CNAME                      aragames.it (dominio personalizzato di GitHub Pages)
+preview.bat, Gemfile       anteprima offline (solo in locale, esclusi dalla build)
 ```
 
 Copia di partenza: la pagina di Chromimic su `ares9323.it/apps/chromimic` (repo Ares9323_GithubPages), il 2026-12-18.
@@ -19,7 +22,7 @@ Copia di partenza: la pagina di Chromimic su `ares9323.it/apps/chromimic` (repo 
 3. Nel pannello DNS del registrar di aragames.it:
    - quattro record **A** sul dominio nudo (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - (facoltativi) quattro **AAAA**: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - un **CNAME** `www` verso `<utente-github>.github.io`
+   - un **CNAME** `www` verso `amp-ita.github.io` (la repo è AMP-ita/AraGames-Site)
    - togli eventuali record A o CNAME di parcheggio messi dal registrar.
 4. Quando GitHub dice che il DNS è corretto (può volerci qualche ora), spunta **Enforce HTTPS**.
 5. Consigliato: in GitHub, Settings > Pages del tuo account, **verifica il dominio** aragames.it (record TXT) così nessun altro può agganciarlo a una sua repo.
@@ -41,6 +44,20 @@ Il sito usa `support@aragames.it` (home, pagina del gioco, privacy). È un inolt
 
 `assets/aragames-logo.svg` è l'ara giacinto (sorgente vettoriale di Marco, `Artboard-1.svg`): testata di tutte le pagine e favicon della home. Le pagine di Chromimic tengono l'icona del gioco come favicon. `assets/aragames-touch-180.png` è l'icona per iPhone, su fondo crema `#f6f1e6`. Avatar per i social e copia del logo: `D:\Git\ProductMarketing\pages\ara-games\brand\`.
 
-## Team
+## Lingue
 
-Ogni membro è un `<article class="member">` in `index.html`, con il suo colore (`--c`). Ruoli e link personali vanno messi solo come li danno Andrea e Luca. L'avatar per ora mostra le iniziali; un ritratto o una caricatura va in `assets/team/<handle>.webp` (quadrato, 320x320) al posto dello `<span class="avatar">`, come dice il commento nel file.
+Il sito è costruito da GitHub Pages con Jekyll (nessun plugin, nessuna build locale necessaria). Tutti i testi visibili stanno in `_data/i18n/en.yml`; i layout in `_layouts/` (base, home, about, game) li leggono. Team e social sono in `_data/team.yml` e `_data/socials.yml`. La privacy resta HTML statico in inglese.
+
+Per aggiungere una lingua (es. italiano), solo quando il testo inglese è approvato:
+1. copia `_data/i18n/en.yml` in `_data/i18n/it.yml` e traduci i valori (le chiavi restano uguali);
+2. crea `it/index.html` e `it/chromimic/index.html` con lo stesso front matter delle pagine inglesi, cambiando `lang: it`;
+3. in `_config.yml` metti `languages: [en, it]`.
+Il selettore EN/IT in testata e i tag hreflang compaiono da soli quando le lingue sono più di una.
+
+Anteprima locale: doppio clic su `preview.bat`. Installa le gem la prima volta, apre http://localhost:4001 e ricarica la pagina a ogni salvataggio. Risponde anche dal telefono sulla stessa rete, all'IP del PC sulla porta 4001. Porta 4001 per poterla tenere aperta insieme all'anteprima di ares9323.it (4000).
+
+## Team e collaboratori
+
+Il team sta in `_data/team.yml` ed è mostrato nella pagina Studio (`/about/`), con un riassunto in home. Ruoli e link personali vanno messi solo come li danno Andrea e Luca. L'avatar per ora mostra le iniziali: un ritratto o una caricatura va in `assets/team/<handle>.webp` (quadrato, 320x320), con il campo `image:` del membro.
+
+I collaboratori esterni (sound design, musica, artisti) stanno in `_data/collaborators.yml`: nome, ruolo, lavoro e link facoltativi. La sezione compare nella pagina Studio solo quando la lista non è vuota. Prima di pubblicare un nome, chiedere l'ok alla persona.

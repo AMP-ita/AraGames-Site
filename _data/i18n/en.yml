@@ -1,0 +1,149 @@
+# Every visible text of the site in English. A new language is a copy of this file
+# (_data/i18n/<code>.yml) with the same keys, translated. Keys stay in English.
+language_name: English
+
+nav:
+  games: Games
+  studio: Studio
+  contact: Contact
+  language: Language
+
+home:
+  title: "ARA Games: independent game studio"
+  description: "ARA Games is an independent game studio of three developers with more than 20 years of combined Unreal Engine experience. Our first game, Chromimic, is an online party game in development."
+  og_description: "Independent game studio with more than 20 years of combined Unreal Engine experience, now making Chromimic, an online party game of colour mimicry."
+  eyebrow: Independent game studio
+  hero_line1: Games worth
+  hero_line2: your playtime.
+  lead: "We are three developers with more than 20 years of combined Unreal Engine experience, building our own games as a small independent studio."
+  cta_game: Discover Chromimic
+  cta_studio: About the studio
+  hero_alt: "Chromimic: players gathered in the witch's room before a match"
+  stats:
+    - ["20+", combined years with Unreal Engine]
+    - ["3", developers, no middlemen]
+    - ["2", games in development]
+  games_kicker: Our games
+  games_title: What we are making
+  card_alt: "Chromimic: players gathered in the witch's room before a match"
+  card_text: "An online party game for 4 to 16 players where you survive by blending into the colours around you."
+  card_facts:
+    - 4 to 16 players
+    - Windows, Linux and Android
+    - Unreal Engine 5.7
+  card_cta: See the game
+  next_title: Also in development
+  next_games:
+    - name: Onytris
+      text: A single-player roguelike.
+      facts: [Single-player, Roguelike]
+  studio_kicker: The studio
+  studio_title: Small team, long experience
+  studio_text: "ARA Games is independent: the people who design, code and build our games are the same people who answer your emails. Behind it there are years of work with Unreal Engine, on games, tools and plugins."
+  studio_cta: Meet the team
+
+about:
+  title: "About ARA Games: independent game studio"
+  description: "Who we are: three developers with more than 20 years of combined Unreal Engine experience, working as an independent game studio."
+  og_description: "Three developers, more than 20 years of combined Unreal Engine experience, one independent studio."
+  eyebrow: Studio
+  heading: About ARA Games
+  lead: "An independent studio of three developers with more than 20 years of combined Unreal Engine experience."
+  story_title: Who we are
+  story:
+    - "ARA Games is a small independent game studio: two programmers and a game and level designer, making the kind of games we want to play ourselves."
+    - "Between us we have more than 20 years of Unreal Engine experience: over ten for Andrea, six each for Marco and Luca, across gameplay programming, tools, user interfaces and level design. Chromimic, the game we are focused on now, is built in Unreal Engine 5.7."
+    - "Being independent means we choose what to make and how. We build games we want to play with our own friends, we put them in front of real players early, and we keep them free of ads and tracking."
+  logo_alt: "ARA Games logo: a hyacinth macaw"
+  why_kicker: Our logo
+  why_title: Why a hyacinth macaw
+  why:
+    - "Andrea and Marco share a passion for parrots, and the hyacinth macaw is one of the most striking of them all: the largest flying parrot in the world, deep cobalt blue, with a ring of yellow around the eye. It is also a vulnerable species, still at risk of extinction."
+    - "We think good games, and the people who make them with care, are in a similar place right now. Stores are filling up with AI-generated filler, ad-driven apps and unfinished releases made only to earn, with little thought for the person playing."
+    - "The macaw reminds us what we are here to protect: games that are tested, polished and designed around the player's fun."
+  skills_title: What we work with
+  skills:
+    - [Unreal Engine 5, "Our engine for over ten years, from first prototypes to finished builds."]
+    - [C++ and Blueprints, "Gameplay systems written in C++, iterated on quickly in Blueprints."]
+    - [Online multiplayer, "Lobbies, matchmaking and sign-in with Epic Online Services."]
+    - [UI and UX, "Menus and interfaces designed for groups of friends, readable at a glance."]
+    - [Game and level design, "Rules and levels shaped around how players actually behave in playtests."]
+  team_title: The team
+  collaborators_title: Collaborators
+  collaborators_text: "The sound designers and artists who work with us on our games."
+  values_title: How we work
+  values:
+    - [Small on purpose, "Three people, every decision close to the game."]
+    - [Playtested early, "Real players on real builds, long before launch."]
+    - [Fair to players, "No ads and no tracking in our games."]
+
+team:
+  roles:
+    marco: Programmer
+    andrea: Programmer, UI/UX
+    luca: Game and level designer
+  ue_years: "%n years with Unreal Engine"
+  links:
+    website: Website
+    github: GitHub
+    linkedin: LinkedIn
+    itch: itch.io
+    youtube: YouTube
+
+chromimic:
+  title: "Chromimic: online party game by ARA Games"
+  description: "Chromimic is an online party game for 4 to 16 players where you survive by blending into the colours around you. Windows, Linux and Android. In development."
+  og_description: "An online party game of improvisation, observation and reflexes. 4 to 16 players, Windows, Linux and Android, in development."
+  icon_alt: "Chromimic icon: a fanged potion bottle"
+  tagline: An online party game of improvisation, observation and reflexes.
+  shot_alt: "Players gathered in the witch's room before a match"
+  shot_note: Captured from a development build. Visuals are not final.
+  about_title: About the game
+  about:
+    - "Chromimic is an online multiplayer party game for Windows, Linux and Android. Matches are played by small groups of players over a series of short rounds set in a stylized dungeon, either privately with friends or publicly with other players."
+    - "It is built in Unreal Engine as a premium title, with a free demo planned alongside it so you can play with friends who do not own the full game yet."
+  expect_title: What to expect
+  expect:
+    - 4 to 16 players online, in private lobbies with friends or public matches
+    - "Proximity voice chat: you hear the players who are near you"
+    - Matches of 15 to 20 minutes, split into short rounds
+    - Stylized low-poly dungeons to learn and outsmart
+    - A parkour mode with leaderboards
+    - Achievements on Epic Games and Google Play Games
+    - "Online play with your platform account: Steam, Google Play Games, or Epic Games for the itch.io version"
+    - No ads and no tracking of any kind
+  after_title: Planned after launch
+  after:
+    - macOS and iOS versions
+    - Twitch integration for streamers
+  facts_title: Fact sheet
+  facts:
+    - [Genre, Online party game]
+    - [Players, 4 to 16]
+    - [Platforms, "Windows, Linux, Android"]
+    - [Stores, "Steam, itch.io, Google Play"]
+    - [Modes, "Party, parkour with leaderboards"]
+    - [Voice chat, Proximity]
+    - [Match length, 15 to 20 minutes]
+    - [Engine, Unreal Engine 5.7]
+    - [Developer, ARA Games]
+    - [Publisher, ARA Games]
+    - [Status, In development]
+  contact_title: Press and contact
+  contact_text: Press enquiries, questions and feedback are all welcome.
+  contact_cta: Get in touch
+  discord_cta: Join our Discord
+
+footer:
+  tagline: "Independent game studio.<br>Games worth your playtime."
+  studio: Studio
+  about: About us
+  games: Games
+  follow: Follow
+  contact: Contact
+  contact_text: "Business, press and support:"
+  rights: All rights reserved.
+
+common:
+  in_development: In development
+  privacy: Privacy Policy

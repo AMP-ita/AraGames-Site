@@ -1,0 +1,88 @@
+{%- include vars.html -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.title }}</title>
+  <meta name="description" content="{{ p.description }}">
+  <meta name="theme-color" content="#0b0e22">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARA Games">
+  <meta property="og:title" content="{{ p.title }}">
+  <meta property="og:description" content="{{ p.og_description }}">
+  <meta property="og:image" content="{{ site.url }}/assets/chromimic-lobby.jpg">
+  <meta property="og:url" content="{{ site.url }}{{ prefix }}{{ ref_path }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- if site.languages.size > 1 %}
+{%- for l in site.languages %}
+  <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{% if l != site.languages[0] %}/{{ l }}{% endif %}{{ ref_path }}">
+{%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ ref_path }}">
+{%- endif %}
+  <link rel="icon" href="{{ page.favicon | default: '/assets/aragames-logo.svg' }}"{% unless page.favicon %} type="image/svg+xml"{% endunless %}>
+  <link rel="apple-touch-icon" href="/assets/aragames-touch-180.png">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="page-{{ page.ref }}">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="{{ prefix }}/"><img src="/assets/aragames-logo.svg" alt="" width="38" height="38"><span>ARA <b>GAMES</b></span></a>
+      <nav>
+        <a href="{{ prefix }}/#games"{% if page.ref == 'chromimic' %} aria-current="page"{% endif %}>{{ t.nav.games }}</a>
+        <a href="{{ prefix }}/about/"{% if page.ref == 'about' %} aria-current="page"{% endif %}>{{ t.nav.studio }}</a>
+        <a href="#contact">{{ t.nav.contact }}</a>
+{%- if site.languages.size > 1 %}
+        <span class="langs" aria-label="{{ t.nav.language }}">
+{%- for l in site.languages %}
+          <a href="{% if l != site.languages[0] %}/{{ l }}{% endif %}{{ ref_path }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ l | upcase }}</a>
+{%- endfor %}
+        </span>
+{%- endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="site" id="contact">
+    <div class="wrap">
+      <div class="cols">
+        <div class="about-col">
+          <a class="brand" href="{{ prefix }}/"><img src="/assets/aragames-logo.svg" alt="" width="34" height="34"><span>ARA <b>GAMES</b></span></a>
+          <p>{{ t.footer.tagline }}</p>
+        </div>
+        <div>
+          <h4>{{ t.footer.studio }}</h4>
+          <ul>
+            <li><a href="{{ prefix }}/about/">{{ t.footer.about }}</a></li>
+            <li><a href="{{ prefix }}/about/#team">{{ t.about.team_title }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{{ t.footer.games }}</h4>
+          <ul>
+            <li><a href="{{ prefix }}/chromimic/">Chromimic</a></li>
+            <li><a href="/chromimic/privacy/">Chromimic {{ t.common.privacy }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{{ t.footer.follow }}</h4>
+          <ul>
+{%- for s in site.data.socials %}
+            <li><a href="{{ s.url }}" rel="me">{{ s.name }}</a></li>
+{%- endfor %}
+          </ul>
+        </div>
+        <div>
+          <h4>{{ t.footer.contact }}</h4>
+          <p>{{ t.footer.contact_text }}<br><a href="mailto:support@aragames.it">support@aragames.it</a></p>
+        </div>
+      </div>
+      <p class="legal">&copy; {{ site.time | date: '%Y' }} ARA Games. {{ t.footer.rights }}</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{%- comment -%}
+Sets the page language and its texts for every layout:
+lang (page language), t (all texts of that language), p (texts of this page),
+prefix ("" for the default language, "/<code>" otherwise), ref_path (the page path without the language).
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.languages[0] -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign p = t[page.ref] -%}
+{%- if lang == site.languages[0] -%}{%- assign prefix = "" -%}{%- else -%}{%- capture prefix -%}/{{ lang }}{%- endcapture -%}{%- endif -%}
+{%- if page.ref == "home" -%}{%- assign ref_path = "/" -%}{%- else -%}{%- capture ref_path -%}/{{ page.ref }}/{%- endcapture -%}{%- endif -%}

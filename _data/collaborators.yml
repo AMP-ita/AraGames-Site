@@ -1,0 +1,17 @@
+# External collaborators shown on the About page, under the team.
+# The section appears only when this list has at least one entry.
+# role: free text in English for now (e.g. "Sound design", "Music", "3D art", "Concept art").
+# work: optional, what they did for us (e.g. "Chromimic").
+# links: optional; label is a key of i18n team.links (website, github, linkedin, itch, youtube) or free text.
+- name: Sandro Pavone
+  role: Sound design
+  links:
+    - label: itch
+      url: https://itch.io/profile/khlavem
+- name: Massimo Caramella
+  role: Sound design
+  links:
+    - label: linkedin
+      url: https://www.linkedin.com/in/massimo-caramella-691748237/
+    - label: youtube
+      url: https://www.youtube.com/channel/UCefbICnmQiLh1328-OZp0eQ

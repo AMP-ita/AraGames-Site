@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chromimic: Privacy Policy</title>
-  <link rel="icon" href="/assets/chromimic-icon.webp">
+  <link rel="icon" href="/assets/chromimic-icon.webp?v=2">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <div class="rainbow-bar"></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/aragames-logo.svg" alt="" width="38" height="38"><span>ARA <b>GAMES</b></span></a>
+      <nav><a href="/#games">Games</a><a href="/about/">Studio</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
   <div class="wrap">
-    <header class="top">
-      <a class="brand" href="/"><img src="/assets/aragames-logo.svg" alt="" width="36" height="36">ARA GAMES</a>
-      <nav><a href="/chromimic/">Chromimic</a></nav>
-    </header>
     <article class="doc">
 <a class="back" href="/chromimic/">&larr; Chromimic</a>
 
     <h1>Privacy Policy for Chromimic</h1>
-    <p class="updated">Last updated: December 16, 2026</p>
+    <p class="updated">Last updated: December 18, 2026</p>
 
     <p>
         This policy covers Chromimic and its free demo, published by ARA Games. We do
@@ -30,16 +31,20 @@
     <h2>What information the game receives and how we use it</h2>
     <ul>
         <li>
-            <strong>Sign-in.</strong> When you sign in, the game uses the EOS software
-            development kit to sign you in with your Epic account. The game receives a
-            player identifier and can request access to your basic Epic profile, including your display name, and your account
-            country. We do not receive your Epic password.
+            <strong>Sign-in.</strong> The game signs you in with the account of the
+            platform you play on: Steam on the Steam version, Google Play Games on
+            Android, and your Epic account on the itch.io version. Through the EOS
+            software development kit, that account is linked to an EOS player
+            identifier. The game receives that identifier, your platform account
+            identifier and your display name, and with your Epic account it can also
+            request your basic Epic profile, including your account country. We never
+            receive your Steam, Google or Epic password.
         </li>
         <li>
             <strong>Friends and invitations.</strong> With your permission, the game
-            can access your Epic friends list and online status (presence) through
-            Epic Account Services so you can see which friends are online, send
-            invitations and join each other’s games.
+            can access your friends list and online status (presence) on your
+            platform, such as Epic Account Services or Steam, so you can see which
+            friends are online, send invitations and join each other’s games.
         </li>
         <li>
             <strong>Multiplayer.</strong> When you create or join a lobby, the game
@@ -54,13 +59,22 @@
             EOS voice services so other players in your voice channel can hear you.
             We do not keep recordings of your voice.
         </li>
+        <li>
+            <strong>Leaderboards and achievements.</strong> In the parkour mode, your
+            times and scores are sent to the leaderboard service with your player
+            identifier and display name, and are shown to other players on the
+            leaderboards. Unlocked achievements are sent to the achievement service of
+            your platform (Epic Games, Steam or Google Play Games).
+        </li>
     </ul>
 
     <h2>Who receives your information</h2>
     <p>
         The information needed for the online features described above is sent to
-        Epic Online Services. Other players can see your display name and in-game actions
-        when you play together. Friends may also see your online status, depending on
+        Epic Online Services and to the platform you sign in with (Valve for Steam,
+        Google for Google Play Games, Epic Games for the itch.io version). Other players
+        can see your display name and in-game actions when you play together, and your
+        display name with your results on the leaderboards. Friends may also see your online status, depending on
         your privacy settings. If you use achievements or cloud saves, the relevant
         platform provider, such as Epic Games, Steam or Google Play Games, receives
         achievement updates or save files to associate them with your account and
@@ -96,9 +110,11 @@
     <p>
         You can mute your microphone or disable microphone access in your device
         settings. You can review connected apps and revoke Chromimic’s access in
-        your Epic account settings. This may prevent you from using online features.
+        the settings of your Epic, Steam or Google account. This may prevent you from using online features.
         For requests about information sent to EOS, please refer to the
-        <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games Privacy Policy</a>.
+        <a href="https://legal.epicgames.com/epicgames/privacy-policy">Epic Games Privacy Policy</a>;
+        for Steam, to the <a href="https://store.steampowered.com/privacy_agreement/">Steam Privacy Policy</a>;
+        for Google Play Games, to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
         For questions about Chromimic or help with a privacy request, contact us below.
     </p>
 
@@ -130,7 +146,12 @@
         <a href="mailto:support@aragames.it">support@aragames.it</a>.
     </p>
     </article>
-    <footer>&copy; 2026 ARA Games &middot; <a href="/chromimic/">Chromimic</a></footer>
   </div>
+  <footer class="site" id="contact">
+    <div class="wrap">
+      <p><a href="/chromimic/">Chromimic</a> &middot; <a href="/about/">ARA Games</a> &middot; <a href="mailto:support@aragames.it">support@aragames.it</a></p>
+      <p class="legal">&copy; 2026 ARA Games. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>

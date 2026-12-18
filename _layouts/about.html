@@ -1,0 +1,104 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+
+    <section class="page-head about-head">
+      <div class="wrap">
+        <img class="about-logo" src="/assets/aragames-logo.svg" alt="{{ p.logo_alt }}" width="168" height="168">
+        <div>
+          <p class="eyebrow">{{ p.eyebrow }}</p>
+          <h1>{{ p.heading }}</h1>
+          <p class="lead">{{ p.lead }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split story">
+        <div>
+          <h2>{{ p.story_title }}</h2>
+{%- for para in p.story %}
+          <p>{{ para }}</p>
+{%- endfor %}
+        </div>
+        <ul class="values">
+          <li class="values-title">{{ p.values_title }}</li>
+{%- for v in p.values %}
+          <li><b>{{ v[0] }}</b><span>{{ v[1] }}</span></li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band alt" id="macaw">
+      <div class="wrap why">
+        <div>
+          <p class="kicker">{{ p.why_kicker }}</p>
+          <h2>{{ p.why_title }}</h2>
+{%- for para in p.why %}
+          <p>{{ para }}</p>
+{%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>{{ p.skills_title }}</h2>
+        <ul class="skills">
+{%- for s in p.skills %}
+          <li><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band alt" id="team">
+      <div class="wrap">
+        <h2>{{ p.team_title }}</h2>
+        <div class="team">
+{%- for m in site.data.team %}
+          <article class="member" style="--c:{{ m.color }}">
+{%- if m.image %}
+            <img class="avatar" src="{{ m.image }}" alt="{{ m.name }}" width="96" height="96">
+{%- else %}
+            <span class="avatar" aria-hidden="true">{{ m.initials }}</span>
+{%- endif %}
+            <h3>{{ m.name }}</h3>
+            <p class="handle">{{ m.handle }}</p>
+            <p class="role">{{ t.team.roles[m.role] }}</p>
+{%- if m.ue_years %}
+            <p class="years">{{ t.team.ue_years | replace: '%n', m.ue_years }}</p>
+{%- endif %}
+{%- if m.links %}
+            <ul class="links">
+{%- for l in m.links %}
+              <li><a href="{{ l.url }}">{{ t.team.links[l.label] | default: l.label }}</a></li>
+{%- endfor %}
+            </ul>
+{%- endif %}
+          </article>
+{%- endfor %}
+        </div>
+{%- if site.data.collaborators.size > 0 %}
+        <h2 class="sub">{{ p.collaborators_title }}</h2>
+        <p class="lead">{{ p.collaborators_text }}</p>
+        <ul class="collabs">
+{%- for c in site.data.collaborators %}
+          <li>
+            <b>{{ c.name }}</b>
+            <span>{{ c.role }}{% if c.work %} &middot; {{ c.work }}{% endif %}</span>
+{%- if c.links %}
+            <ul class="links">
+{%- for l in c.links %}
+              <li><a href="{{ l.url }}" rel="noopener">{{ t.team.links[l.label] | default: l.label }}</a></li>
+{%- endfor %}
+            </ul>
+{%- endif %}
+          </li>
+{%- endfor %}
+        </ul>
+{%- endif %}
+      </div>
+    </section>

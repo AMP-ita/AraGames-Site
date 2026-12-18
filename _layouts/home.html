@@ -1,0 +1,93 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">{{ p.eyebrow }}</p>
+          <h1>{{ p.hero_line1 }}<br><span class="grad">{{ p.hero_line2 }}</span></h1>
+          <p class="lead">{{ p.lead }}</p>
+          <p class="actions">
+            <a class="btn primary" href="{{ prefix }}/chromimic/">{{ p.cta_game }}</a>
+            <a class="btn ghost" href="{{ prefix }}/about/">{{ p.cta_studio }}</a>
+          </p>
+        </div>
+        <a class="hero-shot" href="{{ prefix }}/chromimic/">
+          <img src="/assets/chromimic-lobby.jpg" alt="{{ p.hero_alt }}" width="1066" height="599">
+        </a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="wrap">
+        <ul>
+{%- for s in p.stats %}
+          <li><strong>{{ s[0] }}</strong><span>{{ s[1] }}</span></li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="games">
+      <div class="wrap">
+        <p class="kicker">{{ p.games_kicker }}</p>
+        <h2>{{ p.games_title }}</h2>
+        <a class="game-card" href="{{ prefix }}/chromimic/">
+          <img src="/assets/chromimic-lobby.jpg" alt="{{ p.card_alt }}" width="1066" height="599" loading="lazy">
+          <div class="body">
+            <img class="icon" src="/assets/chromimic-icon.webp?v=2" alt="" width="64" height="64" loading="lazy">
+            <span class="tag">{{ t.common.in_development }}</span>
+            <h3>Chromimic</h3>
+            <p>{{ p.card_text }}</p>
+            <ul class="chips">
+{%- for f in p.card_facts %}
+              <li>{{ f }}</li>
+{%- endfor %}
+            </ul>
+            <span class="more">{{ p.card_cta }} &rarr;</span>
+          </div>
+        </a>
+{%- if p.next_games %}
+        <h3 class="next-title">{{ p.next_title }}</h3>
+        <div class="next-games">
+{%- for g in p.next_games %}
+          <article class="next-game">
+            <span class="tag">{{ t.common.in_development }}</span>
+            <h3>{{ g.name }}</h3>
+            <p>{{ g.text }}</p>
+            <ul class="chips">
+{%- for f in g.facts %}
+              <li>{{ f }}</li>
+{%- endfor %}
+            </ul>
+          </article>
+{%- endfor %}
+        </div>
+{%- endif %}
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">{{ p.studio_kicker }}</p>
+          <h2>{{ p.studio_title }}</h2>
+          <p class="lead">{{ p.studio_text }}</p>
+          <p><a class="btn ghost" href="{{ prefix }}/about/">{{ p.studio_cta }} &rarr;</a></p>
+        </div>
+        <ul class="faces">
+{%- for m in site.data.team %}
+          <li style="--c:{{ m.color }}">
+{%- if m.image %}
+            <img class="avatar" src="{{ m.image }}" alt="" width="72" height="72">
+{%- else %}
+            <span class="avatar" aria-hidden="true">{{ m.initials }}</span>
+{%- endif %}
+            <span><b>{{ m.name }}</b><small>{{ t.team.roles[m.role] }}</small></span>
+          </li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>

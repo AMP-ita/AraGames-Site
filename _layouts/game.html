@@ -1,0 +1,68 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+
+    <section class="page-head game-head">
+      <div class="wrap">
+        <img src="/assets/chromimic-icon.webp?v=2" alt="{{ p.icon_alt }}" width="112" height="112">
+        <div>
+          <span class="tag">{{ t.common.in_development }}</span>
+          <h1>Chromimic</h1>
+          <p class="lead">{{ p.tagline }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <img class="shot" src="/assets/chromimic-lobby.jpg" alt="{{ p.shot_alt }}" width="1066" height="599">
+        <p class="note">{{ p.shot_note }}</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split">
+        <div>
+          <h2>{{ p.about_title }}</h2>
+{%- for para in p.about %}
+          <p>{{ para }}</p>
+{%- endfor %}
+          <h2>{{ p.expect_title }}</h2>
+          <ul class="checks">
+{%- for item in p.expect %}
+            <li>{{ item }}</li>
+{%- endfor %}
+          </ul>
+{%- if p.after %}
+          <h2>{{ p.after_title }}</h2>
+          <ul class="checks planned">
+{%- for item in p.after %}
+            <li>{{ item }}</li>
+{%- endfor %}
+          </ul>
+{%- endif %}
+        </div>
+        <aside class="factsheet">
+          <h2>{{ p.facts_title }}</h2>
+          <dl class="facts">
+{%- for f in p.facts %}
+            <dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd>
+{%- endfor %}
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="wrap contact-box">
+        <div>
+          <h2>{{ p.contact_title }}</h2>
+          <p>{{ p.contact_text }}</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:support@aragames.it?subject=Chromimic">{{ p.contact_cta }}</a>
+          <a class="btn ghost" href="https://discord.gg/X6aPGJGT3e" rel="noopener">{{ p.discord_cta }}</a>
+        </div>
+      </div>
+    </section>
