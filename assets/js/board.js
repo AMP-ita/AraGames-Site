@@ -241,25 +241,25 @@ if (mimic) { maw.innerHTML = '<div class="throat"><i class="tongue"></i></div><d
 const go = (el, frames, duration, o = {}) => el.animate(frames, { duration, easing: 'ease-in-out', ...o }).finished;
 async function bite() {
   if (biting || still.matches) return; biting = true;
-  const plate = mimic.querySelector('.plate'), [up, low] = maw.querySelectorAll('.half'), throat = maw.querySelector('.throat'), runner = prey.querySelector('.who'), own = mimic.querySelector('.who');
-  const reach = runner.getBoundingClientRect().height * 1.5;
+  const plate = mimic.querySelector('.plate'), [up, low] = maw.querySelectorAll('.half'), throat = maw.querySelector('.throat'), runner = prey.querySelector('.who'), face = runner.firstElementChild, own = mimic.querySelector('.who');
+  const reach = mimic.offsetTop - prey.offsetTop; // as far as the mouth, where it disappears
   // the tell: it cannot keep perfectly still
   await go(plate, [0, -1, 1, -1.4, 1.2, -.6, 0].map(a => ({ transform: `rotate(${a * .7}deg) translateX(${a * 1.5}px)` })), 620);
   mimic.classList.add('biting');
   const open = [{ transform: 'none' }, { transform: 'rotate(-8.5deg)' }], drop = [{ transform: 'none' }, { transform: 'rotate(1.5deg)' }], deep = [{ transform: 'scaleY(.1)' }, { transform: 'none' }];
   const hold = { duration: 240, fill: 'forwards', easing: 'cubic-bezier(.2, 1.6, .4, 1)' };
   const a = [up.animate(open, hold), low.animate(drop, hold), throat.animate(deep, hold), own.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 80, fill: 'forwards' })];
-  go(runner, [{ transform: 'none' }, { transform: 'translateY(-34%) scaleY(1.1)' }, { transform: 'translateY(-20%)' }], 260, { fill: 'forwards' });
+  go(face, [{ transform: 'none' }, { transform: 'translateY(-17%) scaleY(1.05)' }, { transform: 'translateY(-9%)' }], 260, { fill: 'forwards', composite: 'add' });
   await a[0].finished; await new Promise(r => setTimeout(r, 190));
   // in it goes: out of its own frame, so that the mouth takes it and not the plate
   runner.style.overflow = 'visible'; runner.style.clipPath = 'inset(-60% -20% 0)';
-  const gone = runner.animate([{ transform: 'translateY(-20%)' }, { transform: `translateY(${reach}px) scale(.7)` }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
+  const gone = runner.animate([{ transform: 'none' }, { transform: `translateY(${reach * .5}px) scale(.8)`, opacity: 1, offset: .8 }, { transform: `translateY(${reach * .6}px) scale(.6)`, opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
   await gone.finished; a.slice(0, 3).forEach(x => { x.effect.updateTiming({ duration: 110, easing: 'ease-in' }); x.reverse(); }); await a[0].finished;
   mimic.classList.remove('biting'); a.forEach(x => x.cancel());
   await go(plate, [{ transform: 'none' }, { transform: 'scale(1.05, 1.22)' }, { transform: 'scale(.98, .92)' }, { transform: 'scale(1.03, 1.1)' }, { transform: 'none' }], 620);
   await new Promise(r => setTimeout(r, 1500)); // and nobody sits out: the runner is back
-  runner.getAnimations().forEach(x => x.cancel()); runner.style.overflow = runner.style.clipPath = '';
-  await go(runner, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.2, 1.7, .4, 1)' }); biting = false;
+  for (const e of [runner, face]) e.getAnimations().forEach(x => x.cancel()); runner.style.overflow = runner.style.clipPath = '';
+  await go(face, [{ transform: 'translateY(60%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.2, 1.7, .4, 1)', composite: 'add' }); biting = false;
 }
 
 /* ---- in view: paint moves, plates have come in, the mimic bites now and then ---- */
@@ -282,4 +282,4 @@ new IntersectionObserver(([e]) => {
 new ResizeObserver(() => { if (still.matches) rest(); }).observe(board);
 still.addEventListener('change', wake);
 mimic?.addEventListener('click', bite);
-for (const li of rows) if (li !== mimic) li.addEventListener('click', () => { if (!still.matches && !(biting && li === prey)) go(li.querySelector('.who'), [{ transform: 'none' }, { transform: 'translateY(-16%) scaleY(1.06)' }, { transform: 'scaleY(.95)' }, { transform: 'none' }], 380); });
+for (const li of rows) if (li !== mimic) li.addEventListener('click', () => { if (!still.matches && !(biting && li === prey)) go(li.querySelector('.who img'), [{ transform: 'none' }, { transform: 'translateY(-9%) scaleY(1.04)' }, { transform: 'scaleY(.97)' }, { transform: 'none' }], 380, { composite: 'add' }); });

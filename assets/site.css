@@ -221,11 +221,11 @@ header.top nav a:hover, header.top nav a[aria-current] { text-decoration: underl
   .board.in li { animation: plate-in .55s cubic-bezier(.2, 1.5, .4, 1) backwards; animation-delay: calc(var(--i) * 70ms + .25s); }
   .board.in li:nth-child(-n + 3) .who { animation: land .6s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(1.35s - var(--i) * 130ms + .4s); }
   .board.in li:nth-child(1) .who img { animation: cheer 1.5s 2.6s infinite; }
-  .board.in li:nth-child(n + 4) .who { animation: peek .45s cubic-bezier(.2, 1.7, .4, 1) backwards; animation-delay: calc(var(--i) * 70ms + .8s); }
+  .board.in li:nth-child(n + 4) .who img { animation: peek .45s cubic-bezier(.2, 1.7, .4, 1) backwards; animation-delay: calc(var(--i) * 70ms + .8s); }
 }
 @keyframes plate-in { from { opacity: 0; transform: translateX(46%) skewX(-14deg); } }
 @keyframes land { from { opacity: 0; transform: translateY(-70%) scaleY(1.2); } 60% { opacity: 1; } }
-@keyframes peek { from { transform: translateY(100%); } }
+@keyframes peek { from { transform: translate(-50%, 60%); } } /* inside its frame: never seen below the plate */
 @keyframes cheer { 0%, 46%, 100% { transform: none; } 8% { transform: scale(1.06, .92); } 24% { transform: translateY(-13%) scale(.97, 1.04); } 38% { transform: scale(1.07, .91); } }
 .mode { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 28px clamp(32px, 5vw, 88px); margin-top: clamp(64px, 8vw, 128px); }
 .mode img { width: 100%; height: auto; border-radius: 14px; }

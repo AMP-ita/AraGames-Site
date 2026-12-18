@@ -48,16 +48,16 @@
   modes: # in page order; texts are in i18n under news.modes
     - { id: parkour, src: /assets/games/chromimic/parkour.webp, front: /assets/games/chromimic/parkour-front.webp, width: 1920, height: 1080,
         board: [ # rank order; outfit is an id of the list above, podium the picture of the first three, mimic the plate that bites
-          { name: SimoSalta, time: "1:42.31", outfit: ninja, podium: { src: /assets/games/chromimic/podium/ninja.webp, width: 364, height: 436 } },
-          { name: PietroPixel, time: "1:44.08", outfit: pirate, podium: { src: /assets/games/chromimic/podium/pirate.webp, width: 312, height: 511 } },
-          { name: LaStrega77, time: "1:47.65", outfit: mage, podium: { src: /assets/games/chromimic/podium/mage.webp, width: 354, height: 523 } },
+          { name: SimoSalta, time: "1:42.31", outfit: ninja, podium: { src: /assets/games/chromimic/podium/ninja.webp, width: 333, height: 437 } },
+          { name: PietroPixel, time: "1:44.08", outfit: pirate, podium: { src: /assets/games/chromimic/podium/pirate.webp, width: 284, height: 508 } },
+          { name: LaStrega77, time: "1:47.65", outfit: mage, podium: { src: /assets/games/chromimic/podium/mage.webp, width: 336, height: 523 } },
           { name: RikiRana, time: "1:51.20", outfit: punk },
           { name: Fede_Fox, time: "1:53.94", outfit: ratcoon },
           { name: IreneIce, time: "1:58.47", outfit: samurai },
           { name: TommyTerra, time: "2:03.12", outfit: beekeeper },
           { name: GabbyG, time: "2:07.80", outfit: pizza-chef },
-          { name: DaviDrago, time: "2:11.36", outfit: devil, mimic: true },
-          { name: BeaBlu, time: "2:16.59", outfit: roman },
+          { name: DaviDrago, time: "2:11.36", outfit: devil },
+          { name: BeaBlu, time: "2:16.59", outfit: roman, mimic: true },
         ] }
     - { id: classic, src: /assets/games/chromimic/classic.webp, width: 1440, height: 810 }
   maps_folder: /assets/games/chromimic/maps
