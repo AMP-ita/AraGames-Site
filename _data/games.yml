@@ -1,0 +1,78 @@
+# The studio's games, in the order they appear on the site. One entry per game; nothing else to edit in the layouts.
+# Texts are in _data/i18n/<lang>.yml: games.<slug> for the home page, and a block named <slug> for the game's own page.
+#
+# slug      page address (/<slug>/) and i18n key
+# page      true when the game has its own page (<slug>/index.html with layout: game)
+# ground, ink, accent   the game's colours on the site
+# emblem    image with a transparent background: the feathers on the home page take its shape and colours.
+#           Leave it out while there is no art: the feathers stay a loose swarm in the accent colours.
+# relief    optional height map of the emblem (see assets/js/flock.js), for parts that stand in front of others
+# wordmark, hero, hero_phone, shot   images with their size, all optional; without a wordmark the name is set in type
+# outfits, modes   optional pictures for the "what is new" part of the page (texts: news in the game's i18n block).
+#           A mode with a `front` picture opens across the whole page: front is a cut-out of the same size that stands before the title; board is its sample leaderboard
+# maps      folder and list of maps, latest change first: <folder>/<id>.webp (1600x900) and <id>-small.webp (320x180);
+#           paint is the colour that splashes over the screen when the map is picked (texts: i18n, maps in the game's block)
+# steam     address of the Steam page; "soon" shows the button without a link; left out, there is no button
+# demo      optional file in _includes/demos/ shown on the game's page
+# privacy   true when /<slug>/privacy/ exists
+- slug: chromimic
+  name: Chromimic
+  page: true
+  privacy: true
+  ground: "#160b29"
+  ink: "#f3eefb"
+  accent: "#ffb053"
+  emblem: /assets/chromimic-icon.webp?v=2
+  relief: /assets/chromimic-icon-relief.webp
+  icon: /assets/chromimic-icon.webp?v=2
+  wordmark: { src: /assets/games/chromimic/wordmark.webp, width: 1226, height: 417 }
+  hero: { src: /assets/games/chromimic/library.webp, width: 2332, height: 1038 }
+  hero_phone: { src: /assets/games/chromimic/library-phone.webp, width: 780, height: 908 }
+  shot: { src: /assets/chromimic-lobby.jpg, width: 1066, height: 599 }
+  # the page is not public yet (checked 2026-12-18); when it is: https://store.steampowered.com/app/5609630/
+  steam: soon
+  demo: spot-the-mimic.html
+  outfits: # round the turntable; names are in i18n under news.outfits
+    - { id: punk, src: /assets/games/chromimic/skins/punk.webp, width: 292, height: 709 }
+    - { id: samurai, src: /assets/games/chromimic/skins/samurai.webp, width: 473, height: 709 }
+    - { id: ninja, src: /assets/games/chromimic/skins/ninja.webp, width: 346, height: 709 }
+    - { id: ratcoon, src: /assets/games/chromimic/skins/ratcoon.webp, width: 532, height: 709 }
+    - { id: roman, src: /assets/games/chromimic/skins/roman.webp, width: 301, height: 709 }
+    - { id: devil, src: /assets/games/chromimic/skins/devil.webp, width: 523, height: 709, premium: true }
+    - { id: golden-angel, src: /assets/games/chromimic/skins/golden-angel.webp, width: 764, height: 709, premium: true }
+    - { id: mage, src: /assets/games/chromimic/skins/mage.webp, width: 456, height: 709 }
+    - { id: power-armor, src: /assets/games/chromimic/skins/power-armor.webp, width: 303, height: 709 }
+    - { id: beekeeper, src: /assets/games/chromimic/skins/beekeeper.webp, width: 479, height: 709 }
+    - { id: pizza-chef, src: /assets/games/chromimic/skins/pizza-chef.webp, width: 348, height: 709 }
+    - { id: pirate, src: /assets/games/chromimic/skins/pirate.webp, width: 376, height: 709 }
+  modes: # in page order; texts are in i18n under news.modes
+    - { id: parkour, src: /assets/games/chromimic/parkour.webp, front: /assets/games/chromimic/parkour-front.webp, width: 1920, height: 1080,
+        board: [ # rank order; outfit is an id of the list above, podium the picture of the first three, mimic the plate that bites
+          { name: SimoSalta, time: "1:42.31", outfit: ninja, podium: { src: /assets/games/chromimic/podium/ninja.webp, width: 364, height: 436 } },
+          { name: PietroPixel, time: "1:44.08", outfit: pirate, podium: { src: /assets/games/chromimic/podium/pirate.webp, width: 312, height: 511 } },
+          { name: LaStrega77, time: "1:47.65", outfit: mage, podium: { src: /assets/games/chromimic/podium/mage.webp, width: 354, height: 523 } },
+          { name: RikiRana, time: "1:51.20", outfit: punk },
+          { name: Fede_Fox, time: "1:53.94", outfit: ratcoon },
+          { name: IreneIce, time: "1:58.47", outfit: samurai },
+          { name: TommyTerra, time: "2:03.12", outfit: beekeeper },
+          { name: GabbyG, time: "2:07.80", outfit: pizza-chef },
+          { name: DaviDrago, time: "2:11.36", outfit: devil, mimic: true },
+          { name: BeaBlu, time: "2:16.59", outfit: roman },
+        ] }
+    - { id: classic, src: /assets/games/chromimic/classic.webp, width: 1440, height: 810 }
+  maps_folder: /assets/games/chromimic/maps
+  maps: # never Dragon Graveyard (retired with Dodgeball); Halloween Village only in its season
+    - { id: space-station, paint: "#2f6bff", new: true }
+    - { id: space-city, paint: "#ff3fb4" }
+    - { id: starship-factory, paint: "#ff4a2e" }
+    - { id: pyramid, paint: "#ffb02e" }
+    - { id: fastfood, paint: "#22e6ff" }
+    - { id: sweet-island, paint: "#ff7fc8" }
+    - { id: christmas-village, paint: "#ffd27a", new: true }
+    - { id: witch-house, paint: "#8f5bff" }
+- slug: onytris
+  name: Onytris
+  page: false
+  ground: "#0b1a1c"
+  ink: "#e9f3f1"
+  accent: "#6fd0c0"

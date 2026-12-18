@@ -1,0 +1,37 @@
+{%- comment -%} Needs vars.html first. {%- endcomment -%}
+  <footer class="site" id="contact">
+    <div class="wrap">
+      <p class="mail"><span>{{ t.footer.contact_text }}</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <div class="cols">
+        <div>
+          <h2>{{ t.footer.studio }}</h2>
+          <ul>
+            <li><a href="{{ prefix }}/about/">{{ t.footer.about }}</a></li>
+            <li><a href="{{ prefix }}/about/#team">{{ t.about.team_title }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{{ t.footer.games }}</h2>
+          <ul>
+{%- for g in site.data.games %}
+{%- if g.page %}
+            <li><a href="{{ prefix }}/{{ g.slug }}/">{{ g.name }}</a></li>
+{%- endif %}
+{%- if g.privacy %}
+            <li><a href="/{{ g.slug }}/privacy/">{{ g.name }} {{ t.common.privacy }}</a></li>
+{%- endif %}
+{%- endfor %}
+          </ul>
+        </div>
+        <div>
+          <h2>{{ t.footer.follow }}</h2>
+          <ul class="two">
+{%- for s in site.data.socials %}
+            <li><a href="{{ s.url }}" rel="me">{{ s.name }}</a></li>
+{%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="legal">&copy; {{ site.time | date: '%Y' }} ARA Games. {{ t.footer.rights }}</p>
+    </div>
+  </footer>

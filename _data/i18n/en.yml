@@ -3,6 +3,7 @@
 language_name: English
 
 nav:
+  label: Main
   games: Games
   studio: Studio
   contact: Contact
@@ -11,51 +12,36 @@ nav:
 home:
   title: "ARA Games: independent game studio"
   description: "ARA Games is an independent game studio of three developers with more than 20 years of combined Unreal Engine experience. Our first game, Chromimic, is an online party game in development."
-  og_description: "Independent game studio with more than 20 years of combined Unreal Engine experience, now making Chromimic, an online party game of colour mimicry."
-  eyebrow: Independent game studio
-  hero_line1: Games worth
-  hero_line2: your playtime.
-  lead: "We are three developers with more than 20 years of combined Unreal Engine experience, building our own games as a small independent studio."
-  cta_game: Discover Chromimic
-  cta_studio: About the studio
-  hero_alt: "Chromimic: players gathered in the witch's room before a match"
-  stats:
-    - ["20+", combined years with Unreal Engine]
-    - ["3", developers, no middlemen]
-    - ["2", games in development]
-  games_kicker: Our games
-  games_title: What we are making
-  card_alt: "Chromimic: players gathered in the witch's room before a match"
-  card_text: "An online party game for 4 to 16 players where you survive by blending into the colours around you."
-  card_facts:
-    - 4 to 16 players
-    - Windows, Linux and Android
-    - Unreal Engine 5.7
-  card_cta: See the game
-  next_title: Also in development
-  next_games:
-    - name: Onytris
-      text: A single-player roguelike.
-      facts: [Single-player, Roguelike]
-  studio_kicker: The studio
-  studio_title: Small team, long experience
-  studio_text: "ARA Games is independent: the people who design, code and build our games are the same people who answer your emails. Behind it there are years of work with Unreal Engine, on games, tools and plugins."
-  studio_cta: Meet the team
+  og_description: "Independent game studio with more than 20 years of combined Unreal Engine experience. First game in development: Chromimic."
+  hero_title: "Games worth your playtime."
+  lead: "ARA Games is an independent studio of three developers, with more than 20 years of combined Unreal Engine experience."
+  cta_games: See our games
+  cta_studio: Meet the studio
+  studio_title: The people who make the games also answer your emails
+  studio_text: "Three of us design, code and build everything together with a few trusted collaborators. Behind it there are years of work with Unreal Engine, on games, tools and plugins."
+  studio_cta: More about the studio
+  follow_title: Follow the work
+  follow_text: "News, playtests and questions all start on our Discord."
+
+# The games on the home page, by slug. Colours, art and order are in _data/games.yml.
+games:
+  chromimic:
+    summary: "An online party game. A colour is called, everyone races to grab something that matches, and some of those objects are other players."
+    facts: [4 to 16 players, "Windows, Linux and Android", In development]
+  onytris:
+    summary: "A single-player roguelike, our second game."
+    facts: [Single-player, Roguelike, In development]
 
 about:
   title: "About ARA Games: independent game studio"
   description: "Who we are: three developers with more than 20 years of combined Unreal Engine experience, working as an independent game studio."
   og_description: "Three developers, more than 20 years of combined Unreal Engine experience, one independent studio."
-  eyebrow: Studio
   heading: About ARA Games
-  lead: "An independent studio of three developers with more than 20 years of combined Unreal Engine experience."
-  story_title: Who we are
   story:
     - "ARA Games is a small independent game studio: two programmers and a game and level designer, making the kind of games we want to play ourselves."
     - "Between us we have more than 20 years of Unreal Engine experience: over ten for Andrea, six each for Marco and Luca, across gameplay programming, tools, user interfaces and level design. Chromimic, the game we are focused on now, is built in Unreal Engine 5.7."
     - "Being independent means we choose what to make and how. We build games we want to play with our own friends, we put them in front of real players early, and we keep them free of ads and tracking."
   logo_alt: "ARA Games logo: a hyacinth macaw"
-  why_kicker: Our logo
   why_title: Why a hyacinth macaw
   why:
     - "Andrea and Marco share a passion for parrots, and the hyacinth macaw is one of the most striking of them all: the largest flying parrot in the world, deep cobalt blue, with a ring of yellow around the eye. It is also a vulnerable species, still at risk of extinction."
@@ -92,22 +78,73 @@ team:
 
 chromimic:
   title: "Chromimic: online party game by ARA Games"
-  description: "Chromimic is an online party game for 4 to 16 players where you survive by blending into the colours around you. Windows, Linux and Android. In development."
+  description: "Chromimic is an online party game for 4 to 16 players. Grab an object of the called colour, and watch out for the players hiding as objects. Windows, Linux and Android. In development."
   og_description: "An online party game of improvisation, observation and reflexes. 4 to 16 players, Windows, Linux and Android, in development."
-  icon_alt: "Chromimic icon: a fanged potion bottle"
-  tagline: An online party game of improvisation, observation and reflexes.
+  hero_alt: "Chromimic: a glowing character alone in a dark library, captured from a development build"
+  tagline: "An online party game of improvisation, observation and reflexes, for 4 to 16 players."
+  demo:
+    cta: Spot the mimic
+    title: One of these potions is a player
+    text: "Mimics hide as ordinary objects, but they cannot keep perfectly still. Watch them for a moment, then take a potion that is safe."
+    call: "%c is called."
+    colours: [Red, Green, Blue, Amber]
+    potions: [Take the left potion, Take the middle potion, Take the right potion]
+    safe: "Safe. That one was only a potion."
+    eaten: "That was a mimic. In the game, you would now switch sides and hunt the others."
+    score: "Safe in a row: %n"
+    again: Play another round
+  news:
+    flag: "New: more skins and the Parkour mode"
+    title: New skins. New modes.
+    text: "Chromimic keeps growing while we build it. These are some of the latest outfits, on the character you play."
+    latest: golden-angel
+    latest_label: Newest
+    premium_label: Premium
+    outfits: { mage: Mage, samurai: Samurai, ninja: Ninja, devil: Devil, golden-angel: Golden Angel, pirate: Pirate, roman: Roman, pizza-chef: Pizza Chef, beekeeper: Beekeeper, punk: Punk, power-armor: Power Armor, ratcoon: Ratcoon }
+    modes:
+      parkour:
+        label: New mode
+        title: Parkour
+        text: "Leave the library for a space station. Jump from platform to platform and reach the finish before the clock runs out. The fastest run wins."
+        alt: "A character looks out at floating platforms around a space station"
+        points:
+          - [Fans, "Step into the wind and let it lift you to the next platform."]
+          - [Checkpoints, "Fall, and you go on from the last one you reached."]
+          - [Coins, "What you pick up on the way is yours to spend in the shop."]
+        board_title: Fastest runs
+        board_note: "A sample board, with the names of the game's bots. One of these plates is a mimic."
+      classic:
+        label: The mode it all starts from
+        title: Classic
+        text: "A colour is called and everyone hunts for it, while some of the objects in the room are players waiting with their tongues out. For 4 to 16 players, and nobody sits out."
+        alt: "A character in the witch's room, between shelves, pumpkins and floating potions"
+    note: "Outfits and modes from a development build. More are on the way, and Discord hears about them first."
+  maps:
+    title: New maps. Fresh updates.
+    text: "Every map changes where you run, what you grab and where a Mimic can sit unseen. Pick one to look around."
+    label: Maps
+    list: # name, description, last change
+      space-station: [Space Station, "Home of the Parkour mode: loose platforms over open space, and a hangar at the finish.", "New this December"]
+      space-city: [Space City, "A neon town in a crater, with a hover car parked right in the middle.", "Updated 16 Dec 2026"]
+      starship-factory: [Starship Factory, "A rocket on its launch platform, sliding doors, and far too many pipes.", "Updated 16 Dec 2026"]
+      pyramid: [Pyramid, "Copper domes, high walls and long shadows in the desert.", "Updated 16 Dec 2026"]
+      fastfood: [Fastfood, "A diner in the woods. Open 24/7, which suits the Mimics.", "Updated 12 Dec 2026"]
+      sweet-island: [Sweet Island, "A floating island with ice cream towers and a pink castle.", "Updated 12 Dec 2026"]
+      christmas-village: [Christmas Village, "Snow, candles and market stalls around the big tree.", "New, 25 Nov 2026"]
+      witch-house: [Witch House, "Dark corridors, a library, and a witch at her cauldron.", "Updated 23 Oct 2026"]
+  rules_title: How a match turns
+  rules:
+    - [A colour is called, "Find an object of that colour and carry it to the Scoring Area, or throw it in from across the room."]
+    - [Some objects are players, "Mimics possess objects and hop into place. Walk past one and its tongue can catch you."]
+    - [Eaten means switching sides, "The Mimic walks away as a Researcher and you come back as a Mimic. Nobody sits out."]
+    - [You can pass the problem on, "Caught by a tongue? Hand the Mimic over to another Researcher before it reels you in."]
   shot_alt: "Players gathered in the witch's room before a match"
   shot_note: Captured from a development build. Visuals are not final.
-  about_title: About the game
-  about:
-    - "Chromimic is an online multiplayer party game for Windows, Linux and Android. Matches are played by small groups of players over a series of short rounds set in a stylized dungeon, either privately with friends or publicly with other players."
-    - "It is built in Unreal Engine as a premium title, with a free demo planned alongside it so you can play with friends who do not own the full game yet."
   expect_title: What to expect
+  about:
+    - "Play privately with friends or publicly with other players. Chromimic is a premium title, with a free demo planned alongside it so you can play with friends who do not own the full game yet."
   expect:
-    - 4 to 16 players online, in private lobbies with friends or public matches
     - "Proximity voice chat: you hear the players who are near you"
-    - Matches of 15 to 20 minutes, split into short rounds
-    - Stylized low-poly dungeons to learn and outsmart
     - A parkour mode with leaderboards
     - Achievements on Epic Games and Google Play Games
     - "Online play with your platform account: Steam, Google Play Games, or Epic Games for the itch.io version"
@@ -120,30 +157,26 @@ chromimic:
   facts:
     - [Genre, Online party game]
     - [Players, 4 to 16]
+    - [Match length, "15 to 20 minutes, in short rounds"]
     - [Platforms, "Windows, Linux, Android"]
     - [Stores, "Steam, itch.io, Google Play"]
-    - [Modes, "Party, parkour with leaderboards"]
-    - [Voice chat, Proximity]
-    - [Match length, 15 to 20 minutes]
     - [Engine, Unreal Engine 5.7]
-    - [Developer, ARA Games]
-    - [Publisher, ARA Games]
+    - [Developer and publisher, ARA Games]
     - [Status, In development]
   contact_title: Press and contact
   contact_text: Press enquiries, questions and feedback are all welcome.
-  contact_cta: Get in touch
-  discord_cta: Join our Discord
+  contact_cta: Email us
 
 footer:
-  tagline: "Independent game studio.<br>Games worth your playtime."
   studio: Studio
   about: About us
   games: Games
   follow: Follow
-  contact: Contact
-  contact_text: "Business, press and support:"
+  contact_text: "Business, press and support"
   rights: All rights reserved.
 
 common:
-  in_development: In development
+  see: See
+  steam: Open on Steam
+  discord: Join our Discord
   privacy: Privacy Policy

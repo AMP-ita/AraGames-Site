@@ -2,92 +2,77 @@
 layout: base
 ---
 {%- include vars.html -%}
+{%- assign discord = site.data.socials | where: "name", "Discord" | first -%}
 
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">{{ p.eyebrow }}</p>
-          <h1>{{ p.hero_line1 }}<br><span class="grad">{{ p.hero_line2 }}</span></h1>
-          <p class="lead">{{ p.lead }}</p>
-          <p class="actions">
-            <a class="btn primary" href="{{ prefix }}/chromimic/">{{ p.cta_game }}</a>
-            <a class="btn ghost" href="{{ prefix }}/about/">{{ p.cta_studio }}</a>
-          </p>
-        </div>
-        <a class="hero-shot" href="{{ prefix }}/chromimic/">
-          <img src="/assets/chromimic-lobby.jpg" alt="{{ p.hero_alt }}" width="1066" height="599">
-        </a>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div class="wrap">
-        <ul>
-{%- for s in p.stats %}
-          <li><strong>{{ s[0] }}</strong><span>{{ s[1] }}</span></li>
-{%- endfor %}
-        </ul>
-      </div>
-    </section>
-
-    <section class="band" id="games">
-      <div class="wrap">
-        <p class="kicker">{{ p.games_kicker }}</p>
-        <h2>{{ p.games_title }}</h2>
-        <a class="game-card" href="{{ prefix }}/chromimic/">
-          <img src="/assets/chromimic-lobby.jpg" alt="{{ p.card_alt }}" width="1066" height="599" loading="lazy">
-          <div class="body">
-            <img class="icon" src="/assets/chromimic-icon.webp?v=2" alt="" width="64" height="64" loading="lazy">
-            <span class="tag">{{ t.common.in_development }}</span>
-            <h3>Chromimic</h3>
-            <p>{{ p.card_text }}</p>
-            <ul class="chips">
-{%- for f in p.card_facts %}
-              <li>{{ f }}</li>
-{%- endfor %}
-            </ul>
-            <span class="more">{{ p.card_cta }} &rarr;</span>
+    <div class="flock" data-flock>
+      <section class="chapter" data-shape="/assets/aragames-logo.svg" data-relief="/assets/aragames-logo-relief.webp" data-eye="394 258 46" data-place="right" style="--ground:#080c1d;--ink:#eef2ff;--accent:#fce311">
+        <div class="wrap">
+          <div class="copy">
+            <h1>{{ p.hero_title }}</h1>
+            <p class="lead">{{ p.lead }}</p>
+            <p class="actions">
+              <a class="btn big" href="#games"><span>{{ p.cta_games }}</span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a>
+              <a class="link" href="{{ prefix }}/about/">{{ p.cta_studio }}</a>
+            </p>
           </div>
-        </a>
-{%- if p.next_games %}
-        <h3 class="next-title">{{ p.next_title }}</h3>
-        <div class="next-games">
-{%- for g in p.next_games %}
-          <article class="next-game">
-            <span class="tag">{{ t.common.in_development }}</span>
-            <h3>{{ g.name }}</h3>
-            <p>{{ g.text }}</p>
-            <ul class="chips">
-{%- for f in g.facts %}
-              <li>{{ f }}</li>
-{%- endfor %}
-            </ul>
-          </article>
-{%- endfor %}
+          <img class="still" src="/assets/aragames-logo.svg" alt="{{ t.about.logo_alt }}" width="640" height="640">
         </div>
+      </section>
+{%- for g in site.data.games %}
+{%- assign gt = t.games[g.slug] -%}
+{%- assign odd = forloop.index | modulo: 2 %}
+      <section class="chapter"{% if forloop.first %} id="games"{% endif %} data-shape="{{ g.emblem }}"{% if g.relief %} data-relief="{{ g.relief }}"{% endif %} data-place="{% if odd == 1 %}left{% else %}right{% endif %}" style="--ground:{{ g.ground }};--ink:{{ g.ink }};--accent:{{ g.accent }}">
+        <div class="wrap">
+          <div class="copy">
+{%- if g.wordmark %}
+            <h2 class="mark"><img src="{{ g.wordmark.src }}" alt="{{ g.name }}" width="{{ g.wordmark.width }}" height="{{ g.wordmark.height }}"></h2>
+{%- else %}
+            <h2 class="name">{{ g.name }}</h2>
 {%- endif %}
+            <p class="lead">{{ gt.summary }}</p>
+            <ul class="facts-line">{% for f in gt.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+{%- if g.page %}
+            <p class="actions"><a class="btn" href="{{ prefix }}/{{ g.slug }}/">{{ t.common.see }} {{ g.name }}</a></p>
+{%- endif %}
+          </div>
+{%- if g.emblem %}
+          <img class="still" src="{{ g.emblem }}" alt="" width="256" height="256" loading="lazy">
+{%- endif %}
+        </div>
+      </section>
+{%- endfor %}
+    </div>
+
+    <section class="band people">
+      <div class="wrap">
+        <h2>{{ p.studio_title }}</h2>
+        <p class="lead">{{ p.studio_text }}</p>
+        <ul class="roster">
+{%- for m in site.data.team %}
+          <li><b>{{ m.name }}</b><span>{{ t.team.roles[m.role] }}</span><span>{{ t.team.ue_years | replace: '%n', m.ue_years }}</span></li>
+{%- endfor %}
+        </ul>
+        <p class="actions"><a class="link" href="{{ prefix }}/about/">{{ p.studio_cta }}</a></p>
       </div>
     </section>
 
-    <section class="band alt">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">{{ p.studio_kicker }}</p>
-          <h2>{{ p.studio_title }}</h2>
-          <p class="lead">{{ p.studio_text }}</p>
-          <p><a class="btn ghost" href="{{ prefix }}/about/">{{ p.studio_cta }} &rarr;</a></p>
-        </div>
-        <ul class="faces">
-{%- for m in site.data.team %}
-          <li style="--c:{{ m.color }}">
-{%- if m.image %}
-            <img class="avatar" src="{{ m.image }}" alt="" width="72" height="72">
-{%- else %}
-            <span class="avatar" aria-hidden="true">{{ m.initials }}</span>
-{%- endif %}
-            <span><b>{{ m.name }}</b><small>{{ t.team.roles[m.role] }}</small></span>
-          </li>
+    <section class="band pale">
+      <div class="wrap">
+        <h2>{{ t.about.values_title }}</h2>
+        <dl class="values">
+{%- for v in t.about.values %}
+          <div><dt>{{ v[0] }}</dt><dd>{{ v[1] }}</dd></div>
 {%- endfor %}
-        </ul>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band follow">
+      <div class="wrap">
+        <div>
+          <h2>{{ p.follow_title }}</h2>
+          <p class="lead">{{ p.follow_text }}</p>
+        </div>
+        <p class="actions"><a class="btn" href="{{ discord.url }}" rel="noopener">{{ t.common.discord }}</a></p>
       </div>
     </section>

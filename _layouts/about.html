@@ -3,78 +3,32 @@ layout: base
 ---
 {%- include vars.html -%}
 
-    <section class="page-head about-head">
+    <section class="page-head">
       <div class="wrap">
-        <img class="about-logo" src="/assets/aragames-logo.svg" alt="{{ p.logo_alt }}" width="168" height="168">
-        <div>
-          <p class="eyebrow">{{ p.eyebrow }}</p>
-          <h1>{{ p.heading }}</h1>
-          <p class="lead">{{ p.lead }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap split story">
-        <div>
-          <h2>{{ p.story_title }}</h2>
+        <h1>{{ p.heading }}</h1>
+        <div class="story">
 {%- for para in p.story %}
           <p>{{ para }}</p>
 {%- endfor %}
         </div>
-        <ul class="values">
-          <li class="values-title">{{ p.values_title }}</li>
-{%- for v in p.values %}
-          <li><b>{{ v[0] }}</b><span>{{ v[1] }}</span></li>
-{%- endfor %}
-        </ul>
       </div>
     </section>
 
-    <section class="band alt" id="macaw">
-      <div class="wrap why">
-        <div>
-          <p class="kicker">{{ p.why_kicker }}</p>
-          <h2>{{ p.why_title }}</h2>
-{%- for para in p.why %}
-          <p>{{ para }}</p>
-{%- endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap">
-        <h2>{{ p.skills_title }}</h2>
-        <ul class="skills">
-{%- for s in p.skills %}
-          <li><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></li>
-{%- endfor %}
-        </ul>
-      </div>
-    </section>
-
-    <section class="band alt" id="team">
+    <section class="band pale" id="team">
       <div class="wrap">
         <h2>{{ p.team_title }}</h2>
         <div class="team">
 {%- for m in site.data.team %}
-          <article class="member" style="--c:{{ m.color }}">
+          <article>
 {%- if m.image %}
-            <img class="avatar" src="{{ m.image }}" alt="{{ m.name }}" width="96" height="96">
-{%- else %}
-            <span class="avatar" aria-hidden="true">{{ m.initials }}</span>
+            <img src="{{ m.image }}" alt="{{ m.name }}" width="320" height="320" loading="lazy">
 {%- endif %}
             <h3>{{ m.name }}</h3>
-            <p class="handle">{{ m.handle }}</p>
-            <p class="role">{{ t.team.roles[m.role] }}</p>
-{%- if m.ue_years %}
-            <p class="years">{{ t.team.ue_years | replace: '%n', m.ue_years }}</p>
-{%- endif %}
+            <p>{{ t.team.roles[m.role] }}<br>{{ t.team.ue_years | replace: '%n', m.ue_years }}</p>
 {%- if m.links %}
             <ul class="links">
 {%- for l in m.links %}
-              <li><a href="{{ l.url }}">{{ t.team.links[l.label] | default: l.label }}</a></li>
+              <li><a href="{{ l.url }}" rel="noopener">{{ t.team.links[l.label] | default: l.label }}<span class="sr"> {{ m.name }}</span></a></li>
 {%- endfor %}
             </ul>
 {%- endif %}
@@ -82,23 +36,59 @@ layout: base
 {%- endfor %}
         </div>
 {%- if site.data.collaborators.size > 0 %}
-        <h2 class="sub">{{ p.collaborators_title }}</h2>
-        <p class="lead">{{ p.collaborators_text }}</p>
-        <ul class="collabs">
+        <h3 class="sub">{{ p.collaborators_title }}</h3>
+        <p>{{ p.collaborators_text }}</p>
+        <div class="team collabs">
 {%- for c in site.data.collaborators %}
-          <li>
-            <b>{{ c.name }}</b>
-            <span>{{ c.role }}{% if c.work %} &middot; {{ c.work }}{% endif %}</span>
+          <article>
+            <h4>{{ c.name }}</h4>
+            <p>{{ c.role }}{% if c.work %}<br>{{ c.work }}{% endif %}</p>
 {%- if c.links %}
             <ul class="links">
 {%- for l in c.links %}
-              <li><a href="{{ l.url }}" rel="noopener">{{ t.team.links[l.label] | default: l.label }}</a></li>
+              <li><a href="{{ l.url }}" rel="noopener">{{ t.team.links[l.label] | default: l.label }}<span class="sr"> {{ c.name }}</span></a></li>
 {%- endfor %}
             </ul>
 {%- endif %}
-          </li>
+          </article>
 {%- endfor %}
-        </ul>
+        </div>
 {%- endif %}
+      </div>
+    </section>
+
+    <div class="flock" data-flock id="macaw">
+      <section class="chapter" data-shape="/assets/aragames-logo.svg" data-relief="/assets/aragames-logo-relief.webp" data-eye="394 258 46" data-place="left" style="--ground:#080c1d;--ink:#eef2ff;--accent:#fce311">
+        <div class="wrap">
+          <div class="copy why">
+            <h2>{{ p.why_title }}</h2>
+{%- for para in p.why %}
+            <p>{{ para }}</p>
+{%- endfor %}
+          </div>
+          <img class="still" src="/assets/aragames-logo.svg" alt="{{ p.logo_alt }}" width="640" height="640" loading="lazy">
+        </div>
+      </section>
+    </div>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>{{ p.skills_title }}</h2>
+        <dl class="rows">
+{%- for s in p.skills %}
+          <div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>
+{%- endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <section class="band pale">
+      <div class="wrap">
+        <h2>{{ p.values_title }}</h2>
+        <dl class="values">
+{%- for v in p.values %}
+          <div><dt>{{ v[0] }}</dt><dd>{{ v[1] }}</dd></div>
+{%- endfor %}
+        </dl>
       </div>
     </section>

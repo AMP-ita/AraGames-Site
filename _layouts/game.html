@@ -2,67 +2,192 @@
 layout: base
 ---
 {%- include vars.html -%}
-
-    <section class="page-head game-head">
-      <div class="wrap">
-        <img src="/assets/chromimic-icon.webp?v=2" alt="{{ p.icon_alt }}" width="112" height="112">
-        <div>
-          <span class="tag">{{ t.common.in_development }}</span>
-          <h1>Chromimic</h1>
-          <p class="lead">{{ p.tagline }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap">
-        <img class="shot" src="/assets/chromimic-lobby.jpg" alt="{{ p.shot_alt }}" width="1066" height="599">
-        <p class="note">{{ p.shot_note }}</p>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap split">
-        <div>
-          <h2>{{ p.about_title }}</h2>
-{%- for para in p.about %}
-          <p>{{ para }}</p>
-{%- endfor %}
-          <h2>{{ p.expect_title }}</h2>
-          <ul class="checks">
-{%- for item in p.expect %}
-            <li>{{ item }}</li>
-{%- endfor %}
-          </ul>
-{%- if p.after %}
-          <h2>{{ p.after_title }}</h2>
-          <ul class="checks planned">
-{%- for item in p.after %}
-            <li>{{ item }}</li>
-{%- endfor %}
-          </ul>
+{%- comment -%} One layout for every game: the entry in _data/games.yml whose slug is page.ref, texts in i18n.<slug>. {%- endcomment -%}
+{%- assign game = site.data.games | where: "slug", page.ref | first -%}
+{%- assign discord = site.data.socials | where: "name", "Discord" | first %}
+    <div class="game" style="--ground:{{ game.ground }};--ink:{{ game.ink }};--accent:{{ game.accent }}">
+      <section class="game-head{% if game.hero %} pictured{% endif %}">
+{%- if game.hero %}
+        <picture>
+{%- if game.hero_phone %}
+          <source media="(max-width: 700px)" srcset="{{ game.hero_phone.src }}" width="{{ game.hero_phone.width }}" height="{{ game.hero_phone.height }}">
 {%- endif %}
+          <img class="scene" src="{{ game.hero.src }}" alt="{{ p.hero_alt }}" width="{{ game.hero.width }}" height="{{ game.hero.height }}" fetchpriority="high">
+        </picture>
+{%- endif %}
+        <div class="wrap">
+{%- if game.wordmark %}
+          <h1 class="mark"><img src="{{ game.wordmark.src }}" alt="{{ game.name }}" width="{{ game.wordmark.width }}" height="{{ game.wordmark.height }}"></h1>
+{%- else %}
+          <h1>{{ game.name }}</h1>
+{%- endif %}
+          <p class="lead">{{ p.tagline }}</p>
+{%- if p.news %}
+          <p class="flag"><a href="#news">{{ p.news.flag }}</a></p>
+{%- endif %}
+          <p class="actions">
+{%- if game.steam %}
+{%- if game.steam == "soon" %}
+            <span class="btn big steam"><span>{{ t.common.steam }}</span>{% include steam.svg %}</span>
+{%- else %}
+            <a class="btn big steam" href="{{ game.steam }}" rel="noopener"><span>{{ t.common.steam }}</span>{% include steam.svg %}</a>
+{%- endif %}
+            <a class="link" href="{{ discord.url }}" rel="noopener">{{ t.common.discord }}</a>
+{%- else %}
+            <a class="btn" href="{{ discord.url }}" rel="noopener">{{ t.common.discord }}</a>
+{%- endif %}
+{%- if game.demo %}
+            <a class="link" href="#demo" data-demo-link hidden>{{ p.demo.cta }}</a>
+{%- endif %}
+          </p>
         </div>
-        <aside class="factsheet">
-          <h2>{{ p.facts_title }}</h2>
-          <dl class="facts">
-{%- for f in p.facts %}
-            <dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd>
+      </section>
+{%- if game.demo %}
+{% capture demo %}demos/{{ game.demo }}{% endcapture %}
+{% include {{ demo }} %}
+{%- endif %}
+{%- if p.news %}
+
+      <section class="news" id="news">
+        <div class="wrap news-copy">
+          <h2>{{ p.news.title }}</h2>
+          <p class="lead">{{ p.news.text }}</p>
+        </div>
+{%- if game.outfits %}
+        <ul class="outfits" tabindex="0" aria-label="{{ p.news.title }}">
+{%- for o in game.outfits %}
+          <li{% if o.id == p.news.latest %} class="latest"{% endif %} style="--w:{{ o.width }};--h:{{ o.height }}"><img src="{{ o.src }}" alt="" width="{{ o.width }}" height="{{ o.height }}" loading="lazy"><span>{% if o.premium %}<em>{{ p.news.premium_label }}</em>{% endif %}{% if o.id == p.news.latest %}<b>{{ p.news.latest_label }}</b> {% endif %}{{ p.news.outfits[o.id] }}</span></li>
+{%- endfor %}
+        </ul>
+        <script type="module" src="/assets/js/turntable.js"></script>
+{%- endif %}
+{%- for m in game.modes %}
+{%- assign x = p.news.modes[m.id] %}
+{%- if m.front %}
+        <article class="mode-new">
+          <div class="scene">
+            <img src="{{ m.src }}" alt="{{ x.alt }}" width="{{ m.width }}" height="{{ m.height }}" loading="lazy">
+            <div class="wrap"><p class="tag">{{ x.label }}</p><h3>{{ x.title }}</h3></div>
+            <img class="front" src="{{ m.front }}" alt="" width="{{ m.width }}" height="{{ m.height }}" loading="lazy">
+          </div>
+          <div class="wrap">
+{%- if m.board %}
+            <div class="board">
+              <h4>{{ x.board_title }}</h4>
+              <ol>
+{%- for r in m.board %}
+{%- assign o = game.outfits | where: "id", r.outfit | first %}
+{%- assign i = r.podium | default: o %}
+                <li{% if r.mimic %} class="mimic"{% endif %}><i class="who"><img src="{{ i.src }}" alt="" width="{{ i.width }}" height="{{ i.height }}" loading="lazy"></i><div class="plate"><b>{{ forloop.index }}</b><span>{{ r.name }}</span><time>{{ r.time }}</time></div></li>
+{%- endfor %}
+              </ol>
+              <p>{{ x.board_note }}</p>
+            </div>
+            <script type="module" src="/assets/js/board.js"></script>
+{%- endif %}
+            <p class="lead">{{ x.text }}</p>
+            <dl>
+{%- for r in x.points %}
+              <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
+{%- endfor %}
+            </dl>
+          </div>
+        </article>
+{%- else %}
+        <article class="wrap mode">
+          <img src="{{ m.src }}" alt="{{ x.alt }}" width="{{ m.width }}" height="{{ m.height }}" loading="lazy">
+          <div><p class="tag">{{ x.label }}</p><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div>
+        </article>
+{%- endif %}
+{%- endfor %}
+        <div class="wrap"><p class="news-note">{{ p.news.note }}</p></div>
+      </section>
+{%- endif %}
+{%- if game.maps %}
+{%- assign top = game.maps | first %}
+{%- assign x = p.maps.list[top.id] %}
+
+      <section class="maps" id="maps">
+        <div class="wrap news-copy">
+          <h2>{{ p.maps.title }}</h2>
+          <p class="lead">{{ p.maps.text }}</p>
+        </div>
+        <div class="map-screen">
+          <img src="{{ game.maps_folder }}/{{ top.id }}.webp" alt="{{ x[0] }}" width="1600" height="900" loading="lazy">
+          <div class="wrap" aria-live="polite"><p class="tag{% if top.new %} new{% endif %}">{{ x[2] }}</p><h3>{{ x[0] }}</h3><p>{{ x[1] }}</p></div>
+        </div>
+        <ul class="map-list" aria-label="{{ p.maps.label }}">
+{%- for m in game.maps %}
+{%- assign x = p.maps.list[m.id] %}
+          <li><a href="{{ game.maps_folder }}/{{ m.id }}.webp" data-paint="{{ m.paint }}" data-text="{{ x[1] }}"{% if m.new %} data-new{% endif %}{% if forloop.first %} aria-current="true"{% endif %}><img src="{{ game.maps_folder }}/{{ m.id }}-small.webp" alt="" width="320" height="180" loading="lazy"><b>{{ x[0] }}</b><span>{{ x[2] }}</span></a></li>
+{%- endfor %}
+        </ul>
+        <script type="module" src="/assets/js/maps.js"></script>
+      </section>
+{%- endif %}
+{%- if p.rules %}
+
+      <section class="band">
+        <div class="wrap">
+          <h2>{{ p.rules_title }}</h2>
+          <dl class="rows">
+{%- for r in p.rules %}
+            <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
 {%- endfor %}
           </dl>
-        </aside>
-      </div>
-    </section>
+        </div>
+      </section>
+{%- endif %}
+{%- if game.shot %}
 
-    <section class="band alt">
-      <div class="wrap contact-box">
-        <div>
-          <h2>{{ p.contact_title }}</h2>
-          <p>{{ p.contact_text }}</p>
+      <figure class="shot">
+        <img src="{{ game.shot.src }}" alt="{{ p.shot_alt }}" width="{{ game.shot.width }}" height="{{ game.shot.height }}" loading="lazy">
+        <figcaption>{{ p.shot_note }}</figcaption>
+      </figure>
+{%- endif %}
+
+      <section class="band">
+        <div class="wrap split">
+          <div>
+            <h2>{{ p.expect_title }}</h2>
+{%- for para in p.about %}
+            <p>{{ para }}</p>
+{%- endfor %}
+            <ul class="plain">
+{%- for item in p.expect %}
+              <li>{{ item }}</li>
+{%- endfor %}
+            </ul>
+{%- if p.after %}
+            <h3>{{ p.after_title }}</h3>
+            <ul class="plain">
+{%- for item in p.after %}
+              <li>{{ item }}</li>
+{%- endfor %}
+            </ul>
+{%- endif %}
+          </div>
+          <aside>
+            <h3>{{ p.facts_title }}</h3>
+            <dl class="facts">
+{%- for f in p.facts %}
+              <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
+{%- endfor %}
+            </dl>
+          </aside>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="mailto:support@aragames.it?subject=Chromimic">{{ p.contact_cta }}</a>
-          <a class="btn ghost" href="https://discord.gg/X6aPGJGT3e" rel="noopener">{{ p.discord_cta }}</a>
+      </section>
+
+      <section class="band follow">
+        <div class="wrap">
+          <div>
+            <h2>{{ p.contact_title }}</h2>
+            <p class="lead">{{ p.contact_text }}</p>
+          </div>
+          <p class="actions">
+            <a class="btn" href="mailto:{{ site.email }}?subject={{ game.name | url_encode }}">{{ p.contact_cta }}</a>
+            <a class="link" href="{{ discord.url }}" rel="noopener">{{ t.common.discord }}</a>
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>

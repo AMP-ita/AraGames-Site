@@ -1,0 +1,23 @@
+{%- comment -%} Playable scene for Chromimic. Shown by assets/js/spot-the-mimic.js once WebGL works; without it the section stays hidden. {%- endcomment -%}
+{%- assign d = p.demo %}
+      <section class="demo" id="demo" hidden data-demo
+        data-models="/assets/games/chromimic/"
+        data-call="{{ d.call | escape }}" data-safe="{{ d.safe | escape }}" data-eaten="{{ d.eaten | escape }}" data-score="{{ d.score | escape }}"
+        data-colours="{{ d.colours | join: '|' | escape }}">
+        <div class="wrap demo-copy">
+          <h2>{{ d.title }}</h2>
+          <p>{{ d.text }}</p>
+        </div>
+        <div class="stage">
+          <canvas aria-hidden="true"></canvas>
+{%- for label in d.potions %}
+          <button type="button" class="pick" data-pick="{{ forloop.index0 }}"><span class="sr">{{ label }}</span></button>
+{%- endfor %}
+        </div>
+        <div class="wrap demo-foot">
+          <p class="say" aria-live="polite" data-say></p>
+          <p class="score" data-score-line></p>
+          <button type="button" class="btn" data-again hidden>{{ d.again }}</button>
+        </div>
+        <script type="module" src="/assets/js/spot-the-mimic.js"></script>
+      </section>

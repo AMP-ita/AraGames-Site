@@ -1,3 +1,9 @@
+---
+lang: en
+ref: chromimic/privacy
+single_language: true
+---
+{%- include vars.html -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,16 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chromimic: Privacy Policy</title>
   <link rel="icon" href="/assets/chromimic-icon.webp?v=2">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
-<body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="/assets/aragames-logo.svg" alt="" width="38" height="38"><span>ARA <b>GAMES</b></span></a>
-      <nav><a href="/#games">Games</a><a href="/about/">Studio</a><a href="#contact">Contact</a></nav>
-    </div>
-  </header>
-  <div class="wrap">
+<body class="page-doc">
+{% include header.html %}
+  <main class="wrap">
     <article class="doc">
 <a class="back" href="/chromimic/">&larr; Chromimic</a>
 
@@ -146,12 +147,7 @@
         <a href="mailto:support@aragames.it">support@aragames.it</a>.
     </p>
     </article>
-  </div>
-  <footer class="site" id="contact">
-    <div class="wrap">
-      <p><a href="/chromimic/">Chromimic</a> &middot; <a href="/about/">ARA Games</a> &middot; <a href="mailto:support@aragames.it">support@aragames.it</a></p>
-      <p class="legal">&copy; 2026 ARA Games. All rights reserved.</p>
-    </div>
-  </footer>
+  </main>
+{% include footer.html %}
 </body>
 </html>

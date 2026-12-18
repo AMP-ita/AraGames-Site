@@ -1,0 +1,18 @@
+{%- comment -%} Needs vars.html first. single_language: true in the front matter hides the language switch. {%- endcomment -%}
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="{{ prefix }}/"><img src="/assets/aragames-logo.svg" alt="" width="40" height="40"><span>ARA Games</span></a>
+      <nav aria-label="{{ t.nav.label }}">
+        <a href="{{ prefix }}/#games"{% if page.layout == 'game' %} aria-current="true"{% endif %}>{{ t.nav.games }}</a>
+        <a href="{{ prefix }}/about/"{% if page.ref == 'about' %} aria-current="page"{% endif %}>{{ t.nav.studio }}</a>
+        <a href="#contact">{{ t.nav.contact }}</a>
+{%- if site.languages.size > 1 and page.single_language != true %}
+        <span class="langs" aria-label="{{ t.nav.language }}">
+{%- for l in site.languages %}
+          <a href="{% if l != site.languages[0] %}/{{ l }}{% endif %}{{ ref_path }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ l | upcase }}</a>
+{%- endfor %}
+        </span>
+{%- endif %}
+      </nav>
+    </div>
+  </header>

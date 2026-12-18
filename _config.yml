@@ -1,9 +1,10 @@
 # Built by GitHub Pages (Jekyll), no plugins: keep it compatible with the github-pages Jekyll version.
 title: ARA Games
 url: https://aragames.it
+email: support@aragames.it
 
 # Languages of the site. The first one is the default and lives at the root (/, /chromimic/).
 # Every other language lives under /<code>/ (/it/, /it/chromimic/). To add one, see README.md.
 languages: [en]
 
-exclude: [README.md, Gemfile, Gemfile.lock, preview.bat, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, preview.bat, vendor, CLAUDE.md, assets/lib/three.entry.js]
