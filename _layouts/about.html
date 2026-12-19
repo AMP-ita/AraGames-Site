@@ -21,9 +21,12 @@ layout: base
 {%- for m in site.data.team %}
           <article>
 {%- if m.image %}
-            <img src="{{ m.image }}" alt="{{ m.name }}" width="320" height="320" loading="lazy">
+            <img src="{{ m.image }}" alt="{{ m.name }}" width="540" height="910" loading="lazy">
 {%- endif %}
-            <h3>{{ m.name }}</h3>
+            <div>
+              <p class="nick">{{ m.handle }}</p>
+              <h3>{{ m.name }}</h3>
+            </div>
             <p>{{ t.team.roles[m.role] }}<br>{{ t.team.ue_years | replace: '%n', m.ue_years }}</p>
 {%- if m.links %}
             <ul class="links">
@@ -62,6 +65,12 @@ layout: base
         <div class="wrap">
           <div class="copy why">
             <h2>{{ p.why_title }}</h2>
+            <p>{{ p.ara }}</p>
+            <ul class="ara">
+{%- for n in p.ara_names %}
+              <li><b>{{ n[0] | slice: 0 }}</b>{{ n[0] | slice: 1, 40 }} <span>{{ n[1] }}</span></li>
+{%- endfor %}
+            </ul>
 {%- for para in p.why %}
             <p>{{ para }}</p>
 {%- endfor %}

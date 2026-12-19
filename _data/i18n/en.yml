@@ -43,17 +43,21 @@ about:
     - "Being independent means we choose what to make and how. We build games we want to play with our own friends, we put them in front of real players early, and we keep them free of ads and tracking."
   logo_alt: "ARA Games logo: a hyacinth macaw"
   why_title: Why a hyacinth macaw
+  ara: "Ara is the Italian word for macaw. It is also the three of us:"
+  ara_names: # nickname and name, the first letters spell ARA
+    - [AndreCartuner, Andrea]
+    - [RayMitsujy, Luca]
+    - [Ares9323, Marco]
   why:
     - "Andrea and Marco share a passion for parrots, and the hyacinth macaw is one of the most striking of them all: the largest flying parrot in the world, deep cobalt blue, with a ring of yellow around the eye. It is also a vulnerable species, still at risk of extinction."
     - "We think good games, and the people who make them with care, are in a similar place right now. Stores are filling up with AI-generated filler, ad-driven apps and unfinished releases made only to earn, with little thought for the person playing."
     - "The macaw reminds us what we are here to protect: games that are tested, polished and designed around the player's fun."
   skills_title: What we work with
   skills:
-    - [Unreal Engine 5, "Our engine for over ten years, from first prototypes to finished builds."]
+    - [Unreal Engine, "Our engine for over ten years, from first prototypes to finished builds."]
     - [C++ and Blueprints, "Gameplay systems written in C++, iterated on quickly in Blueprints."]
-    - [Online multiplayer, "Lobbies, matchmaking and sign-in with Epic Online Services."]
-    - [UI and UX, "Menus and interfaces designed for groups of friends, readable at a glance."]
-    - [Game and level design, "Rules and levels shaped around how players actually behave in playtests."]
+    - [Blender, "Where we make all our 3D assets, from characters to props."]
+    - [Epic Online Services, "Lobbies, matchmaking and sign-in for our online games."]
   team_title: The team
   collaborators_title: Collaborators
   collaborators_text: "The sound designers and artists who work with us on our games."
@@ -65,7 +69,7 @@ about:
 
 team:
   roles:
-    marco: Programmer
+    marco: Programmer, web and administration
     andrea: Programmer, UI/UX
     luca: Game and level designer
   ue_years: "%n years with Unreal Engine"

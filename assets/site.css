@@ -72,6 +72,9 @@ header.top nav a:hover, header.top nav a[aria-current] { text-decoration: underl
 .facts-line { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--ink); font-weight: 600; }
 .chapter .why { gap: 20px; }
 .chapter .why p { color: var(--soft); max-width: 36em; }
+.ara { padding: 0; list-style: none; font: 620 clamp(1.5rem, 2.1vw, 2rem)/1.15 "Anybody", system-ui, sans-serif; letter-spacing: -.015em; }
+.ara b { font-weight: inherit; color: var(--accent); }
+.ara span { margin-left: .5em; font: 400 1rem/1 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--soft); }
 .flock.gl .chapter { background: none; min-height: 150svh; }
 .flock.gl .chapter:last-child { min-height: 100svh; }
 .flock.gl .chapter > .wrap { position: sticky; top: 0; z-index: 1; }
@@ -104,9 +107,10 @@ header.top nav a:hover, header.top nav a[aria-current] { text-decoration: underl
 .page-head .story p:first-child { color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.4; }
 .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: clamp(40px, 5vw, 72px); }
 .team article { display: grid; gap: 10px; align-content: start; }
-.team article > img { width: 100%; max-width: 320px; border-radius: 6px; margin-bottom: 8px; }
+.team article > img { width: 100%; max-width: 340px; height: auto; margin-bottom: 12px; }
 .team h3 { font: 600 clamp(1.5rem, 2.2vw, 2rem)/1.1 "Anybody", system-ui, sans-serif; letter-spacing: -.02em; }
 .team p { color: var(--soft); }
+.team .nick { margin-bottom: 4px; color: var(--accent); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .sub { margin: clamp(56px, 7vw, 96px) 0 8px; }

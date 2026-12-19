@@ -1,10 +1,11 @@
 # Team members. Names, handles and links are the same in every language;
 # the role is translated in _data/i18n/<lang>.yml under team.roles.<role>.
-# image: optional portrait or caricature, square 320x320, e.g. /assets/team/ares9323.webp.
+# image: optional portrait or caricature, transparent 540x910, same scale for everyone, e.g. /assets/team/ares9323.webp.
 # Without image the card shows the initials in the member's colour.
 # ue_years: years of Unreal Engine experience, shown on the card (text in i18n team.ue_years).
 - name: Marco Patrignani
   handle: Ares9323
+  image: /assets/team/ares9323.webp
   initials: MP
   color: "#ff4f9a"
   role: marco
@@ -18,6 +19,7 @@
       url: https://www.linkedin.com/in/ares9323/
 - name: Andrea Matta
   handle: AndreCartuner
+  image: /assets/team/andrecartuner.webp
   initials: AM
   color: "#36e0c8"
   role: andrea
@@ -27,6 +29,7 @@
       url: https://www.linkedin.com/in/andreamattagamedeveloper/
 - name: Luca Sorgiovanni
   handle: RayMitsujy
+  image: /assets/team/raymitsujy.webp
   initials: LS
   color: "#b45cff"
   role: luca
