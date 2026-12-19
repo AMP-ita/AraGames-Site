@@ -2,12 +2,14 @@
 //
 // A chapter is a .chapter inside [data-flock]:
 //   data-shape  image with a transparent background (svg, webp, png). Empty: the feathers stay a loose swarm.
+//               An svg needs width and height on its root: without them Firefox draws it squeezed to 2:1 on the canvas.
 //   data-relief optional height map of that image (red = height, green and blue = the way the feathers lie), for parts that
 //               stand in front of others. Below it in the same file: the colours behind those parts, their heights,
 //               and colours that replace the image's own.
 //               Without it the whole outline swells into one form.
 //   data-place  left | right, the side the shape sits on (on phones it sits above the text)
-//   data-eye    optional "x y r" in image pixels: feathers there follow the pointer
+//   data-eye    optional "x y r" in image pixels, a circle that ends inside the ring around the pupil: the feathers there stay
+//               where they are and change colour, so the pupil slides over them after the pointer
 //   --ground, --accent   colours read from the chapter's own style
 // Without WebGL 2 nothing here runs and the chapters keep their still images.
 
@@ -30,6 +32,7 @@ async function start() {
   // ---- shapes: image -> feather positions, directions, colours
   const S = chapters.length, pos = new Float32Array(N * S * 4), col = new Float32Array(N * S * 4), nrm = new Float32Array(N * S * 4);
   const rand = mulberry(7);
+  const iris = document.createElement('canvas'), IRIS = 3; iris.width = iris.height = 128; // the eye alone, cut out IRIS times as wide as its radius
   await Promise.all(chapters.map(async (c, s) => { c.swarm = !c.src; c.swarm ? swarm(s, c) : shape(s, c, ...await Promise.all([load(c.src), c.relief && load(c.relief)])); }));
 
   function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('cannot load ' + src)); i.src = src; }); }
@@ -39,6 +42,7 @@ async function start() {
     const g = cv.getContext('2d', { willReadFrequently: true }), iw = img.naturalWidth || R, ih = img.naturalHeight || R, k = R / Math.max(iw, ih) * .985;
     g.drawImage(img, (R - iw * k) / 2, (R - ih * k) / 2, iw * k, ih * k);
     const px = g.getImageData(0, 0, R, R).data, solid = (i) => px[i * 4 + 3] > 140;
+    const [ex, ey, er] = c.eye, cut = er * IRIS; if (er) iris.getContext('2d').drawImage(img, ex - cut / 2, ey - cut / 2, cut, cut, 0, 0, 128, 128);
     // distance to the edge, two passes: gives the shape its volume and the feathers their direction
     const d = new Float32Array(R * R).fill(0), list = [];
     for (let y = 1; y < R - 1; y++) for (let x = 1; x < R - 1; x++) { const i = y * R + x; if (solid(i)) d[i] = Math.min(d[i - 1] + 1, d[i - R] + 1, d[i - R - 1] + 1.41, d[i - R + 1] + 1.41); }
@@ -56,7 +60,7 @@ async function start() {
       for (let i = 0; i < R * R; i++) if (sheet[A + i * 4 + 3] > 140) list.push(i + R * R);
       list.sort((a, b) => a % (R * R) - b % (R * R));
     }
-    const tint = new T.Color(), size = Math.sqrt(list.length / N) * 2 / R, eyeK = R / Math.max(iw, ih);
+    const tint = new T.Color(), size = Math.sqrt(list.length / N) * 2 / R;
     for (let n = 0; n < N; n++) {
       const i = list[Math.min(list.length - 1, Math.floor((n + rand()) * list.length / N))], x = i % R, y = ((i / R) | 0) % R, o = (s * N + n) * 4;
       const gx = z[i + 2] - z[i - 2], gy = z[i + 2 * R] - z[i - 2 * R], X = x + rand() - .5, Y = y + rand() - .5;
@@ -70,9 +74,8 @@ async function start() {
       const flat = 2 / R * 4; let nx = -gx / flat, ny = gy / flat; const l = Math.hypot(nx, ny, 1); nrm[o] = nx / l; nrm[o + 1] = ny / l;
       tint.setRGB(ink[i * 4] / 255, ink[i * 4 + 1] / 255, ink[i * 4 + 2] / 255, T.SRGBColorSpace);
       const v = .86 + rand() * .28; col[o] = tint.r * v; col[o + 1] = tint.g * v; col[o + 2] = tint.b * v;
-      let inEye = 0;
-      if (c.eye.length === 3) { const ex = c.eye[0] * eyeK, ey = c.eye[1] * eyeK, dist = Math.hypot(X - ex, Y - ey); inEye = dist < c.eye[2] * eyeK ? 1 : 0; if (inEye) pos[o + 2] += .03; }
-      nrm[o + 2] = inEye; col[o + 3] = size * (inEye ? .8 : 1);
+      const u = ((X - R / 2) / k + iw / 2 - ex) / cut, w = ((Y - R / 2) / k + ih / 2 - ey) / cut, inEye = er && Math.hypot(u, w) < 1 / IRIS; // its place on the cut out eye
+      nrm[o + 2] = inEye ? u + .5 : 0; nrm[o + 3] = inEye ? w + .5 : 0; col[o + 3] = size * (inEye ? .7 : 1);
     }
   }
 
@@ -95,6 +98,7 @@ async function start() {
   const camera = new T.PerspectiveCamera(28, 1, .1, 30), group = new T.Group(); scene.add(group);
   camera.position.z = 8;
   const tex = (a) => { const t = new T.DataTexture(a, W, H * S, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.needsUpdate = true; return t; };
+  const eye = new T.CanvasTexture(iris); eye.colorSpace = T.SRGBColorSpace; eye.flipY = false; eye.generateMipmaps = false; eye.minFilter = T.LinearFilter;
   const feather = new T.InstancedBufferGeometry();
   { // a blade of 5 rows: rounded base, widest near the middle, pointed tip
     const rows = [[-.5, .16], [-.22, .4], [.08, .46], [.34, .3], [.56, .02]], v = [], ix = [];
@@ -104,11 +108,11 @@ async function start() {
     const id = new Float32Array(N), sd = new Float32Array(N * 3); for (let i = 0; i < N; i++) { id[i] = i; sd[i * 3] = rand(); sd[i * 3 + 1] = rand(); sd[i * 3 + 2] = rand(); }
     feather.setAttribute('aId', new T.InstancedBufferAttribute(id, 1)); feather.setAttribute('aSeed', new T.InstancedBufferAttribute(sd, 3)); feather.instanceCount = N;
   }
-  const u = { uPos: { value: tex(pos) }, uCol: { value: tex(col) }, uNrm: { value: tex(nrm) }, uFrom: { value: 0 }, uTo: { value: 0 }, uT: { value: 0 }, uTime: { value: 0 }, uSpin: { value: new T.Vector2() },
+  const u = { uPos: { value: tex(pos) }, uCol: { value: tex(col) }, uNrm: { value: tex(nrm) }, uEye: { value: eye }, uFrom: { value: 0 }, uTo: { value: 0 }, uT: { value: 0 }, uTime: { value: 0 }, uSpin: { value: new T.Vector2() },
     uMouse: { value: new T.Vector3(9, 9, 0) }, uLook: { value: new T.Vector2() }, uIntro: { value: still.matches ? 1 : 0 }, uWind: { value: still.matches ? 0 : 1 }, uGround: { value: scene.background } };
   const material = new T.ShaderMaterial({ glslVersion: T.GLSL3, side: T.DoubleSide, uniforms: u, defines: { W, H }, vertexShader: `
     precision highp float; precision highp sampler2D;
-    uniform sampler2D uPos, uCol, uNrm; uniform float uFrom, uTo, uT, uTime, uIntro, uWind; uniform vec2 uSpin, uLook; uniform vec3 uMouse;
+    uniform sampler2D uPos, uCol, uNrm, uEye; uniform float uFrom, uTo, uT, uTime, uIntro, uWind; uniform vec2 uSpin, uLook; uniform vec3 uMouse;
     in float aId; in vec3 aSeed; out vec3 vCol, vN, vView; out vec2 vUv; out float vLift;
     mat2 rot(float a) { float s = sin(a), c = cos(a); return mat2(c, s, -s, c); }
     vec3 flow(vec3 p, float t) { return vec3(sin(p.y * 2.7 + t) + cos(p.z * 2.1 - t * .7), sin(p.z * 2.3 + t * .8) + cos(p.x * 2.9 + t), sin(p.x * 2.5 - t) + cos(p.y * 2.2 + t * .6)); }
@@ -124,7 +128,8 @@ async function start() {
       p.xy = rot(away * .7 * (aSeed.z - .2)) * p.xy;
       p += flow(p * 1.3 + aSeed * .5, uTime * .5) * lift * (.16 + aSeed.z * .34) + vec3(0., 0., lift * (aSeed.x - .3) * 1.1);
       p += normalize(p + vec3(.001)) * intro * (.6 + aSeed.x * 1.6);
-      p.xy += uLook * na.z * (1. - t) + uLook * nb.z * t;
+      if (na.z > 0.) ca.rgb = texture(uEye, na.zw - uLook).rgb * (.86 + aSeed.z * .28);
+      if (nb.z > 0.) cb.rgb = texture(uEye, nb.zw - uLook).rgb * (.86 + aSeed.z * .28);
       vec2 dm = p.xy - uMouse.xy; float push = exp(-dot(dm, dm) * 13.) * uMouse.z;
       p.xy += dm * push * .7; p.z += push * (.16 + aSeed.y * .34);
       float gust = sin(p.x * 3.1 + p.y * 1.9 - uTime * 1.5) * .5 + sin(p.x * 7. - p.y * 5. + uTime * 2.3 + aSeed.x * 2.) * .25;
@@ -198,12 +203,14 @@ async function start() {
     u.uSpin.value.set(chapters[from].swarm ? 1 : 0, chapters[to].swarm ? 1 : 0);
     place(chapters[from], A); place(chapters[to], B); const e = mix * mix * (3 - 2 * mix); A.lerp(B, e);
     group.position.set(A.x, A.y, 0); group.scale.setScalar(A.z);
+    // the camera faces the shape wherever it sits and the lens is shifted instead: seen from the side, what stands out would slide over the rest
+    camera.position.set(A.x, A.y, 8); const ph = unit(); camera.projectionMatrix.elements[8] = -A.x / (ph * vw / vh / 2); camera.projectionMatrix.elements[9] = -A.y / (ph / 2); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     scene.background.copy(chapters[from].ground).lerp(chapters[to].ground, e);
     const turn = still.matches ? 0 : 1 - Math.exp(-dt * 4);
-    group.rotation.y += (px * .26 + Math.sin(time * .35) * .06 * u.uWind.value - group.rotation.y) * turn; group.rotation.x += (-py * .16 - group.rotation.x) * turn;
+    group.rotation.y += (px * .15 + Math.sin(time * .35) * .06 * u.uWind.value - group.rotation.y) * turn; group.rotation.x += (-py * .1 - group.rotation.x) * turn;
     const h = unit(), w = h * vw / vh; aim.set((px * w / 2 - A.x) / A.z, (py * h / 2 - A.y) / A.z, 0);
     level += (power - level) * (1 - Math.exp(-dt * 5)); const m = u.uMouse.value; if (m.x > 8) m.copy(aim); m.x += (aim.x - m.x) * (1 - Math.exp(-dt * 9)); m.y += (aim.y - m.y) * (1 - Math.exp(-dt * 9)); m.z = level;
-    const ex = aim.x + .23, ey = aim.y - .5, el = Math.hypot(ex, ey) || 1, reach = Math.min(1, el) * .036 * level; look.set(ex / el * reach, ey / el * reach); u.uLook.value.lerp(look, 1 - Math.exp(-dt * 8));
+    const ex = aim.x + .23, ey = aim.y - .5, el = Math.hypot(ex, ey) || 1, reach = Math.min(1, el) * .055 * level; look.set(ex / el * reach, -ey / el * reach); u.uLook.value.lerp(look, 1 - Math.exp(-dt * 8));
     renderer.render(scene, camera); root.classList.add('live');
     if (!still.matches) wake();
   }
