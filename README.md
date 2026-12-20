@@ -72,6 +72,6 @@ Anteprima locale: doppio clic su `preview.bat`. Installa le gem la prima volta, 
 
 ## Team e collaboratori
 
-Il team sta in `_data/team.yml` ed è mostrato nella pagina Studio (`/about/`), con un riassunto in home. Ruoli e link personali vanno messi solo come li danno Andrea e Luca. Per ora le schede sono senza ritratto: un ritratto o una caricatura va in `assets/team/<handle>.webp` (quadrato, 320x320), con il campo `image:` del membro.
+Il team sta in `_data/team.yml` ed è mostrato nella pagina Studio (`/about/`), con un riassunto in home. Ruoli e link personali vanno messi solo come li danno Andrea e Luca. La caricatura va in `assets/team/<handle>.webp` (figura intera, trasparente, 540x910), con il campo `image:` del membro.
 
-I collaboratori esterni (sound design, musica, artisti) stanno in `_data/collaborators.yml`: nome, ruolo, lavoro e link facoltativi. La sezione compare nella pagina Studio solo quando la lista non è vuota. Prima di pubblicare un nome, chiedere l'ok alla persona.
+I collaboratori esterni (sound design, musica, artisti) stanno in `_data/collaborators.yml`: nome, ruolo, lavoro e link facoltativi. La sezione compare nella pagina Studio solo quando la lista non è vuota. Finché manca la caricatura, la scheda mostra un personaggio "Locked" da videogioco (`shape: peacock` o `candy` per una sagoma a tema); per sbloccarlo basta il campo `image:` con un mezzobusto trasparente 480x600 in `assets/team/`. Prima di pubblicare un nome, chiedere l'ok alla persona.

@@ -44,6 +44,15 @@ layout: base
         <div class="team collabs">
 {%- for c in site.data.collaborators %}
           <article>
+{%- if c.image %}
+            <div class="slot"><img src="{{ c.image }}" alt="{{ c.name }}" width="480" height="600" loading="lazy"></div>
+{%- else %}
+            <div class="slot locked{% if c.shape %} {{ c.shape }}{% endif %}" role="img" aria-label="{{ p.locked_alt }}">
+              {% include locked.svg shape=c.shape headphones=c.headphones %}
+              <b>?</b>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm3 0h6V8a3 3 0 0 0-6 0z"/></svg>{{ p.locked }}</span>
+            </div>
+{%- endif %}
             <h4>{{ c.name }}</h4>
             <p>{{ c.role }}{% if c.work %}<br>{{ c.work }}{% endif %}</p>
 {%- if c.links %}

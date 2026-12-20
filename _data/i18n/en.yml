@@ -61,6 +61,8 @@ about:
   team_title: The team
   collaborators_title: Collaborators
   collaborators_text: "The sound designers and artists who work with us on our games."
+  locked: Locked # on the empty portrait of a collaborator, like a character still to unlock
+  locked_alt: Portrait not unlocked yet
   values_title: How we work
   values:
     - [Small on purpose, "Three people, every decision close to the game."]

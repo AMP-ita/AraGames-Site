@@ -1,0 +1,47 @@
+<svg class="shade" viewBox="0 0 400 500" aria-hidden="true">
+{%- case include.shape %}
+{%- when "peacock" %}
+    <g transform="rotate(-84 200 330)"><path d="M194 330L178 211a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="188" rx="13" ry="17"/><circle class="dot" cx="200" cy="192" r="5"/></g>
+    <g transform="rotate(84 200 330)"><path d="M194 330L178 211a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="188" rx="13" ry="17"/><circle class="dot" cx="200" cy="192" r="5"/></g>
+    <g transform="rotate(-70 200 330)"><path d="M194 330L178 193a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="170" rx="13" ry="17"/><circle class="dot" cx="200" cy="174" r="5"/></g>
+    <g transform="rotate(70 200 330)"><path d="M194 330L178 193a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="170" rx="13" ry="17"/><circle class="dot" cx="200" cy="174" r="5"/></g>
+    <g transform="rotate(-56 200 330)"><path d="M194 330L178 166a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="143" rx="13" ry="17"/><circle class="dot" cx="200" cy="147" r="5"/></g>
+    <g transform="rotate(56 200 330)"><path d="M194 330L178 166a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="143" rx="13" ry="17"/><circle class="dot" cx="200" cy="147" r="5"/></g>
+    <g transform="rotate(-42 200 330)"><path d="M194 330L178 136a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="113" rx="13" ry="17"/><circle class="dot" cx="200" cy="117" r="5"/></g>
+    <g transform="rotate(42 200 330)"><path d="M194 330L178 136a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="113" rx="13" ry="17"/><circle class="dot" cx="200" cy="117" r="5"/></g>
+    <g transform="rotate(-28 200 330)"><path d="M194 330L178 109a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="86" rx="13" ry="17"/><circle class="dot" cx="200" cy="90" r="5"/></g>
+    <g transform="rotate(28 200 330)"><path d="M194 330L178 109a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="86" rx="13" ry="17"/><circle class="dot" cx="200" cy="90" r="5"/></g>
+    <g transform="rotate(-14 200 330)"><path d="M194 330L178 90a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="67" rx="13" ry="17"/><circle class="dot" cx="200" cy="71" r="5"/></g>
+    <g transform="rotate(14 200 330)"><path d="M194 330L178 90a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="67" rx="13" ry="17"/><circle class="dot" cx="200" cy="71" r="5"/></g>
+    <g transform="rotate(0 200 330)"><path d="M194 330L178 84a30 36 0 1 1 44 0L206 330z"/><ellipse class="line" cx="200" cy="61" rx="13" ry="17"/><circle class="dot" cx="200" cy="65" r="5"/></g>
+  <g transform="translate(0 16)">
+  <path d="M200 138c-25 0-40 17-40 40 0 20 8 30 8 52 0 40-46 62-46 140 0 60 20 100 34 130h88c14-30 34-70 34-130 0-78-46-100-46-140 0-22 8-32 8-52 0-23-15-40-40-40z"/>
+  <path class="line" d="M200 138v-26M188 140l-11-24M212 140l11-24"/>
+  <circle class="dot" cx="200" cy="108" r="6"/><circle class="dot" cx="175" cy="112" r="6"/><circle class="dot" cx="225" cy="112" r="6"/>
+  <circle class="dot" cx="184" cy="176" r="5"/><circle class="dot" cx="216" cy="176" r="5"/>
+  <path class="beak" d="M190 186h20l-10 22z"/>
+{%- if include.headphones %}
+  <path class="rim" d="M156 178c0-32 18-50 44-50s44 18 44 50"/><path class="arc" d="M156 178c0-32 18-50 44-50s44 18 44 50"/>
+  <rect x="143" y="164" width="22" height="42" rx="10"/><rect x="235" y="164" width="22" height="42" rx="10"/>
+{%- endif %}
+  </g>
+{%- when "candy" %}
+  <g transform="rotate(-14 200 210)">
+  <path d="M108 196C80 182 54 158 34 130q-16 16 -10 36q-18 12 -12 32q-6 12 0 24q-6 20 12 32q-6 20 10 36C54 262 80 238 108 224zM292 196C320 182 346 158 366 130q16 16 10 36q18 12 12 32q6 12 0 24q6 20 -12 32q6 20 -10 36C346 262 320 238 292 224z"/>
+  <path class="line" d="M92 202L42 168M90 210H32M92 218L42 252M308 202L358 168M310 210H368M308 218L358 252"/>
+  <circle cx="200" cy="210" r="102"/>
+  <path class="line" d="M232 113Q234 133 242 164M283 150Q273 168 261 197M302 210Q284 218 257 235M283 270Q263 266 231 264M232 307Q218 292 193 272M168 307Q166 287 158 256M117 270Q127 252 139 223M98 210Q116 202 143 185M117 150Q137 154 169 156M168 113Q182 128 207 148"/>
+{%- if include.headphones %}
+  <path class="rim" d="M96 200v-8c0-58 42-100 104-100s104 42 104 100v8"/><path class="arc" d="M96 200v-8c0-58 42-100 104-100s104 42 104 100v8"/>
+  <rect x="78" y="176" width="34" height="70" rx="15"/><rect x="288" y="176" width="34" height="70" rx="15"/>
+{%- endif %}
+  </g>
+{%- else %}
+  <path d="M28 500c2-76 22-112 76-130l52-19c10-4 14-12 14-24v-22c-26-19-42-52-42-94 0-58 30-94 72-94s72 36 72 94c0 42-16 75-42 94v22c0 12 4 20 14 24l52 19c54 18 74 54 76 130z"/>
+{%- if include.headphones %}
+  <path class="arc" d="M122 212v-14c0-58 32-96 78-96s78 38 78 96v14"/>
+  <rect x="104" y="184" width="32" height="66" rx="14"/>
+  <rect x="264" y="184" width="32" height="66" rx="14"/>
+{%- endif %}
+{%- endcase %}
+</svg>

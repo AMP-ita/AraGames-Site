@@ -2,14 +2,21 @@
 # The section appears only when this list has at least one entry.
 # role: free text in English for now (e.g. "Sound design", "Music", "3D art", "Concept art").
 # work: optional, what they did for us (e.g. "Chromimic").
+# image: optional half-length caricature, transparent 480x600, cut at the bottom edge, e.g. /assets/team/<handle>.webp.
+# Without image the card shows a locked character. shape: optional themed silhouette (peacock, candy), a person if left out;
+# headphones: true puts them on it.
 # links: optional; label is a key of i18n team.links (website, github, linkedin, itch, youtube) or free text.
 - name: Sandro Pavone
   role: Sound design
+  shape: peacock
+  headphones: true
   links:
     - label: itch
       url: https://itch.io/profile/khlavem
 - name: Massimo Caramella
   role: Sound design
+  shape: candy
+  headphones: true
   links:
     - label: linkedin
       url: https://www.linkedin.com/in/massimo-caramella-691748237/
