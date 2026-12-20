@@ -332,6 +332,7 @@ footer .two { columns: 2; }
   .mode-new .lead { order: -1; }
 }
 @media (max-width: 560px) {
+  .slot { margin-inline: auto; }
   .board > * { --c: 1.22cqi; }
   .mode-new dl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   header.top .wrap { min-height: 72px; }

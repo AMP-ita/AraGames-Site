@@ -1,13 +1,17 @@
 # External collaborators shown on the About page, under the team.
 # The section appears only when this list has at least one entry.
 # role: free text in English for now (e.g. "Sound design", "Music", "3D art", "Concept art").
+# handle: optional nickname, shown above the name.
+# experience: optional, free text in English, shown under the role.
 # work: optional, what they did for us (e.g. "Chromimic").
 # image: optional half-length caricature, transparent 480x600, cut at the bottom edge, e.g. /assets/team/<handle>.webp.
 # Without image the card shows a locked character. shape: optional themed silhouette (peacock, candy), a person if left out;
 # headphones: true puts them on it.
 # links: optional; label is a key of i18n team.links (website, github, linkedin, itch, youtube) or free text.
 - name: Sandro Pavone
-  role: Sound design
+  handle: Khlavem
+  role: Composer, sound designer
+  experience: 15+ years of experience with FL Studio
   shape: peacock
   headphones: true
   links:
